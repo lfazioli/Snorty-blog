@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Gitleaks secret detection cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101126"/><stop offset="1" stop-color="#2a1c3d"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff5470"/><stop offset="1" stop-color="#ffb454"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#b5a8d1" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="998" cy="360" r="252" fill="#ff5470" opacity=".07"/>
+  <g transform="translate(806 190)">
+    <rect x="0" y="0" width="330" height="310" rx="28" fill="#181a31" stroke="#68517b" stroke-width="5"/>
+    <path d="M0 64h330" stroke="#68517b" stroke-width="4"/>
+    <circle cx="34" cy="32" r="8" fill="#ff6c78"/><circle cx="62" cy="32" r="8" fill="#ffc15a"/><circle cx="90" cy="32" r="8" fill="#b5eb72"/>
+    <path d="M44 118h108M44 162h160M44 206h90" stroke="#71839a" stroke-width="12" stroke-linecap="round"/>
+    <rect x="179" y="106" width="105" height="124" rx="18" fill="#3c2238" stroke="url(#accent)" stroke-width="5"/>
+    <path d="M208 157v-13a24 24 0 0 1 48 0v13m-53 0h58v48h-58z" fill="none" stroke="#ff9a69" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="236" cy="177" r="5" fill="#ffcc72"/>
+    <path d="m231 182-5 15h20l-5-15" fill="#ffcc72"/>
+    <path d="M332 128h70m-70 58h100m-100 58h52" stroke="#ff8d78" stroke-width="5" stroke-dasharray="7 12"/>
+    <circle cx="412" cy="128" r="7" fill="#ffb454"/><circle cx="446" cy="186" r="7" fill="#ff5470"/><circle cx="384" cy="244" r="7" fill="#ffb454"/>
+  </g>
+  <text x="82" y="272" fill="#ff8d78" font-family="monospace" font-size="24" letter-spacing="5">REPOSITORY HYGIENE</text>
+  <text x="78" y="376" fill="#f7f4fb" font-family="Arial,sans-serif" font-size="72" font-weight="700">Gitleaks</text>
+  <text x="84" y="432" fill="#b8b2c8" font-family="Arial,sans-serif" font-size="28">Catch exposed credentials before they spread.</text>
+</svg>

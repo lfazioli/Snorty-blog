@@ -106,3 +106,42 @@ export const additionalTools = [
     badge: "Code analysis",
   },
 ];
+
+export const latestTools = [
+  {
+    name: "OSV-Scanner",
+    category: "Dependency security",
+    description: "An open-source scanner that checks project dependencies against the OSV vulnerability database.",
+    howTo: "Run it on a repository you own, then review the affected package versions and update dependencies using the project's normal workflow.",
+    href: "https://github.com/google/osv-scanner",
+    image: "/tools/osv-scanner.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Gitleaks",
+    category: "Code security",
+    description: "Detects credentials and other sensitive strings accidentally committed to your own repositories.",
+    howTo: "Scan a repository you own and review each finding privately. Revoke any exposed credential before removing it from the code history.",
+    href: "https://github.com/gitleaks/gitleaks",
+    image: "/tools/gitleaks.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Prowler",
+    category: "Cloud security",
+    description: "Assesses cloud-account configurations against security best practices and compliance frameworks.",
+    howTo: "Use it only with an account you administer. Start with read-only checks in a test or development account and review the findings before changing settings.",
+    href: "https://github.com/prowler-cloud/prowler",
+    image: "/tools/prowler.svg",
+    badge: "Open source",
+  },
+  {
+    name: "MobSF",
+    category: "Mobile app security",
+    description: "An open-source framework for static and dynamic security analysis of mobile applications.",
+    howTo: "Analyze an app you developed or are authorized to assess, preferably in an isolated test environment; treat reports and extracted data as sensitive.",
+    href: "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+    image: "/tools/mobsf.svg",
+    badge: "Open source",
+  },
+];

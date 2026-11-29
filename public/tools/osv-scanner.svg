@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">OSV-Scanner dependency security cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081322"/><stop offset="1" stop-color="#172c3c"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#b8f34a"/><stop offset="1" stop-color="#29d3bd"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#92b6c4" stroke-opacity=".1"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="1000" cy="350" r="245" fill="#b8f34a" opacity=".06"/>
+  <g transform="translate(720 145)">
+    <path d="m178 0 150 55v130c0 112-66 190-150 231C94 375 28 297 28 185V55z" fill="#102b37" stroke="url(#accent)" stroke-width="8"/>
+    <path d="m127 178 38 38 77-86" fill="none" stroke="#b8f34a" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/>
+    <g fill="#203d49" stroke="#65d5c0" stroke-width="4"><rect x="-88" y="115" width="94" height="94" rx="18"/><rect x="350" y="115" width="94" height="94" rx="18"/><rect x="-36" y="300" width="94" height="94" rx="18"/></g>
+    <path d="M6 162h55M328 162h22M12 330l39-17m280-120 26 15" stroke="#65d5c0" stroke-width="5" stroke-dasharray="8 12"/>
+    <text x="-41" y="174" fill="#d9f99d" font-family="monospace" font-size="32">pkg</text>
+    <text x="375" y="174" fill="#d9f99d" font-family="monospace" font-size="32">cve</text>
+    <text x="-18" y="359" fill="#d9f99d" font-family="monospace" font-size="32">osv</text>
+  </g>
+  <text x="82" y="272" fill="#b8f34a" font-family="monospace" font-size="24" letter-spacing="5">DEPENDENCY SECURITY</text>
+  <text x="78" y="376" fill="#f3f8f6" font-family="Arial,sans-serif" font-size="66" font-weight="700">OSV-Scanner</text>
+  <text x="84" y="432" fill="#a9bac5" font-family="Arial,sans-serif" font-size="28">Find known vulnerabilities in your dependencies.</text>
+</svg>
