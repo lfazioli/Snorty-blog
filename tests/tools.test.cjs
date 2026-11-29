@@ -91,10 +91,10 @@ test('tool migrations add the curated tools once without duplicating existing en
     return { rowCount: 0 };
   } };
   const seeds = load('server/tool-seed.ts', {});
-  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools } };
+  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools, latestTools: seeds.latestTools } };
   await load('server/tools.ts', dependencies).ensureTools();
   await load('server/tools.ts', dependencies).ensureTools();
-  assert.equal(inserted.length, 1 + seeds.additionalTools.length);
+  assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length);
   assert.deepEqual(imageUpdates, [['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload']]);
-  assert.equal(applied.size, 3);
+  assert.equal(applied.size, 4);
 });
