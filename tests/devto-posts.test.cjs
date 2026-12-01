@@ -13,7 +13,7 @@ new Function('require', 'module', 'exports', code)(
   loaded.exports,
 );
 
-test('uses the matching hosted cover when Dev.to omits an article cover', async () => {
+test('uses the current Dev.to page cover when the API omits an article cover', async () => {
   const originalFetch = global.fetch;
   const articles = [
     {
@@ -52,11 +52,8 @@ test('uses the matching hosted cover when Dev.to omits an article cover', async 
     if (url.includes('/feed/')) {
       return mockResponse('<rss><channel /></rss>');
     }
-    if (url.endsWith('/devto-calendar.json')) {
-      return mockResponse([
-        { title: 'Existing cover' },
-        { title: 'Understanding DNS' },
-      ]);
+    if (url === 'https://dev.to/lfazioli/understanding-dns') {
+      return mockResponse('<html><meta property="og:image" content="https://media2.dev.to/changed-cover.jpg"></html>');
     }
     throw new Error(`Unexpected URL: ${url}`);
   };
@@ -74,7 +71,7 @@ test('uses the matching hosted cover when Dev.to omits an article cover', async 
 
     assert.equal(response.code, 200);
     assert.equal(response.data.posts.length, 2, JSON.stringify(response.data));
-    assert.equal(response.data.posts[0].image, 'https://www.snorty.space/devto-covers/02.jpg');
+    assert.equal(response.data.posts[0].image, 'https://media2.dev.to/changed-cover.jpg');
     assert.equal(response.data.posts[1].image, 'https://images.example.com/original.jpg');
     assert.equal(response.data.posts[0].url, 'https://dev.to/lfazioli/understanding-dns');
   } finally {
