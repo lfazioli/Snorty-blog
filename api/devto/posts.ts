@@ -16,10 +16,6 @@ interface DevToRssArticle {
   published_at: string;
 }
 
-interface ScheduledArticle {
-  title: string;
-}
-
 function decodeXml(value: string) {
   return value
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -28,6 +24,40 @@ function decodeXml(value: string) {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
+}
+
+function parseOpenGraphImage(html: string): string | null {
+  const tag = html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*>/i)?.[0];
+  const image = tag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+  if (!image) return null;
+
+  const decodedImage = decodeXml(image);
+  try {
+    return ["https:", "http:"].includes(new URL(decodedImage).protocol) ? decodedImage : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchDevToCover(articleUrl: string): Promise<string | null> {
+  try {
+    const url = new URL(articleUrl);
+    if (url.protocol !== "https:" || url.hostname !== "dev.to") return null;
+
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { Accept: "text/html" },
+    });
+    if (!response.ok) {
+      console.warn("DEVTO_ARTICLE_COVER_ERROR:", response.status, articleUrl);
+      return null;
+    }
+
+    return parseOpenGraphImage(await response.text());
+  } catch (error) {
+    console.warn("DEVTO_ARTICLE_COVER_FETCH_ERROR:", articleUrl, error);
+    return null;
+  }
 }
 
 function parseRssArticles(xml: string): DevToRssArticle[] {
@@ -77,31 +107,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const articles = (await response.json()) as DevToArticle[];
-    let scheduledArticles: ScheduledArticle[] = [];
-    try {
-      const calendarResponse = await fetch("https://www.snorty.space/devto-calendar.json", {
-        cache: "no-store",
-        headers: { Accept: "application/json" },
-      });
-      if (calendarResponse.ok) {
-        scheduledArticles = (await calendarResponse.json()) as ScheduledArticle[];
-      } else {
-        console.warn("DEVTO_CALENDAR_ERROR:", calendarResponse.status, calendarResponse.statusText);
-      }
-    } catch (error) {
-      console.warn("DEVTO_CALENDAR_FETCH_ERROR:", error);
-    }
-
-    const coverByTitle = new Map(
-      scheduledArticles.map((article, index) => [
-        article.title,
-        `https://www.snorty.space/devto-covers/${String(index + 1).padStart(2, "0")}.jpg`,
-      ])
-    );
     const postsByUrl = new Map(
       articles.map(({ id, title, description, cover_image, published_at, url, slug }) => [
         url,
-        { id, title, excerpt: description, image: cover_image ?? coverByTitle.get(title) ?? null, published_at, url, slug },
+        { id, title, excerpt: description, image: cover_image, published_at, url, slug },
       ])
     );
 
@@ -113,7 +122,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             id: -(index + 1),
             title,
             excerpt: "",
-            image: coverByTitle.get(title) ?? null,
+            image: null,
             published_at: new Date(published_at).toISOString(),
             url,
             slug: url.split("/").pop() ?? title.toLowerCase().replace(/\s+/g, "-"),
@@ -122,6 +131,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     } else {
       console.warn("DEVTO_RSS_ERROR:", rssResponse.status, rssResponse.statusText);
+    }
+
+    const postsMissingCovers = [...postsByUrl.values()].filter((post) => !post.image);
+    for (let index = 0; index < postsMissingCovers.length; index += 5) {
+      await Promise.all(
+        postsMissingCovers.slice(index, index + 5).map(async (post) => {
+          const image = await fetchDevToCover(post.url);
+          if (image) postsByUrl.set(post.url, { ...post, image });
+        })
+      );
     }
 
     const posts = [...postsByUrl.values()]
