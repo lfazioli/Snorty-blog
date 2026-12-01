@@ -16,6 +16,10 @@ interface DevToRssArticle {
   published_at: string;
 }
 
+interface ScheduledArticle {
+  title: string;
+}
+
 function decodeXml(value: string) {
   return value
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
@@ -73,10 +77,31 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const articles = (await response.json()) as DevToArticle[];
+    let scheduledArticles: ScheduledArticle[] = [];
+    try {
+      const calendarResponse = await fetch("https://www.snorty.space/devto-calendar.json", {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+      });
+      if (calendarResponse.ok) {
+        scheduledArticles = (await calendarResponse.json()) as ScheduledArticle[];
+      } else {
+        console.warn("DEVTO_CALENDAR_ERROR:", calendarResponse.status, calendarResponse.statusText);
+      }
+    } catch (error) {
+      console.warn("DEVTO_CALENDAR_FETCH_ERROR:", error);
+    }
+
+    const coverByTitle = new Map(
+      scheduledArticles.map((article, index) => [
+        article.title,
+        `https://www.snorty.space/devto-covers/${String(index + 1).padStart(2, "0")}.jpg`,
+      ])
+    );
     const postsByUrl = new Map(
       articles.map(({ id, title, description, cover_image, published_at, url, slug }) => [
         url,
-        { id, title, excerpt: description, image: cover_image, published_at, url, slug },
+        { id, title, excerpt: description, image: cover_image ?? coverByTitle.get(title) ?? null, published_at, url, slug },
       ])
     );
 
@@ -88,7 +113,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             id: -(index + 1),
             title,
             excerpt: "",
-            image: null,
+            image: coverByTitle.get(title) ?? null,
             published_at: new Date(published_at).toISOString(),
             url,
             slug: url.split("/").pop() ?? title.toLowerCase().replace(/\s+/g, "-"),
