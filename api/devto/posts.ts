@@ -12,6 +12,7 @@ interface DevToArticle {
 
 interface DevToRssArticle {
   title: string;
+  description: string;
   url: string;
   published_at: string;
 }
@@ -24,6 +25,15 @@ function decodeXml(value: string) {
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'");
+}
+
+function extractRssExcerpt(description: string) {
+  const paragraph = description.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? description;
+  return decodeXml(
+    paragraph
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;/gi, " ")
+  ).replace(/\s+/g, " ").trim();
 }
 
 function parseOpenGraphImage(html: string): string | null {
@@ -69,6 +79,7 @@ function parseRssArticles(xml: string): DevToRssArticle[] {
       };
       return {
         title: read("title"),
+        description: read("description"),
         url: read("link"),
         published_at: read("pubDate"),
       };
@@ -116,12 +127,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     if (rssResponse.ok) {
       const rssArticles = parseRssArticles(await rssResponse.text());
-      rssArticles.forEach(({ title, url, published_at }, index) => {
-        if (!postsByUrl.has(url)) {
+      rssArticles.forEach(({ title, description, url, published_at }, index) => {
+        const existingPost = postsByUrl.get(url);
+        if (existingPost) {
+          if (!existingPost.excerpt) {
+            postsByUrl.set(url, { ...existingPost, excerpt: extractRssExcerpt(description) });
+          }
+        } else {
           postsByUrl.set(url, {
             id: -(index + 1),
             title,
-            excerpt: "",
+            excerpt: extractRssExcerpt(description),
             image: null,
             published_at: new Date(published_at).toISOString(),
             url,
