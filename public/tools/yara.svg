@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">YARA pattern matching</title>
+  <desc id="desc">Illustrated matching rules and file patterns for malware research.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10182d"/><stop offset="1" stop-color="#182945"/></linearGradient>
+    <linearGradient id="line"><stop stop-color="#54d6ee"/><stop offset="1" stop-color="#8a7bff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <rect x="654" y="93" width="430" height="316" rx="22" fill="#111d32" stroke="#6176cf" stroke-width="5"/>
+  <path d="M694 162h96m-96 43h154m-154 43h112m-112 43h180m-180 43h132" stroke="#7186ad" stroke-width="10" stroke-linecap="round"/>
+  <rect x="853" y="186" width="119" height="34" rx="8" fill="#294b6d" stroke="#53d8ed" stroke-width="3"/>
+  <rect x="826" y="272" width="152" height="34" rx="8" fill="#433e77" stroke="#9a83ff" stroke-width="3"/>
+  <path d="m1010 202 20 17-20 17m0 65 20 17-20 17" fill="none" stroke="url(#line)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="214" fill="#63d9ef" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">RULE-BASED ANALYSIS</text>
+  <text x="78" y="302" fill="#f2f5ff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">YARA</text>
+  <text x="80" y="355" fill="#aab8d2" font-family="system-ui,sans-serif" font-size="26">Match patterns. Triage samples.</text>
+</svg>
