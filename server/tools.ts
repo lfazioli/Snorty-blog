@@ -1,6 +1,6 @@
 import { parsePublishAt } from "./publication.js";
 import { pool } from "./db.js";
-import { additionalTools, initialTools } from "./tool-seed.js";
+import { additionalTools, initialTools, latestTools } from "./tool-seed.js";
 
 let ready: Promise<void> | null = null;
 export function ensureTools(): Promise<void> {
@@ -47,6 +47,18 @@ async function migrate() {
         "https://portswigger.net/burp/communitydownload",
       ]);
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["burp-suite-local-image-v1"]);
+    }
+    const latestToolsMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["curated-tools-v3"]);
+    if (!latestToolsMigration.rowCount) {
+      for (const tool of latestTools) {
+        await client.query(
+          `INSERT INTO tools (name, category, description, "howTo", href, image, badge)
+           SELECT $1,$2,$3,$4,$5,$6,$7
+           WHERE NOT EXISTS (SELECT 1 FROM tools WHERE href = $5)`,
+          [tool.name, tool.category, tool.description, tool.howTo, tool.href, tool.image, tool.badge],
+        );
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["curated-tools-v3"]);
     }
     await client.query("COMMIT");
   } catch (error) {

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">MobSF mobile application security cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071d21"/><stop offset="1" stop-color="#153b3e"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#43efbd"/><stop offset="1" stop-color="#69b7ff"/></linearGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0v50" fill="none" stroke="#9de7d2" stroke-opacity=".09"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <circle cx="995" cy="355" r="250" fill="#43efbd" opacity=".06"/>
+  <g transform="translate(825 112)">
+    <rect x="37" y="14" width="248" height="434" rx="38" fill="#0b2429" stroke="url(#accent)" stroke-width="8"/>
+    <rect x="59" y="60" width="204" height="330" rx="13" fill="#132f35" stroke="#36646a" stroke-width="3"/>
+    <rect x="122" y="34" width="78" height="7" rx="4" fill="#5b888b"/>
+    <circle cx="162" cy="420" r="13" fill="none" stroke="#60d9c2" stroke-width="4"/>
+    <path d="M90 130h135m-135 52h90m-90 52h120" stroke="#48777a" stroke-width="12" stroke-linecap="round"/>
+    <path d="m161 242 56 21v49c0 42-25 71-56 87-31-16-56-45-56-87v-49z" fill="#143d3b" stroke="#59e5c4" stroke-width="5"/>
+    <path d="m139 310 16 17 31-36" fill="none" stroke="#8cf4d7" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="327" cy="218" r="67" fill="#112a31" stroke="#69b7ff" stroke-width="8"/>
+    <path d="m375 267 74 74" stroke="#69b7ff" stroke-width="20" stroke-linecap="round"/>
+    <path d="M311 207h32m-16-16v32" stroke="#9de8d9" stroke-width="7" stroke-linecap="round"/>
+    <path d="M275 105h72m-72 305h95" stroke="#43efbd" stroke-width="5" stroke-dasharray="7 12"/>
+  </g>
+  <text x="82" y="272" fill="#57e5c1" font-family="monospace" font-size="24" letter-spacing="5">MOBILE APP SECURITY</text>
+  <text x="78" y="376" fill="#f1fbf8" font-family="Arial,sans-serif" font-size="76" font-weight="700">MobSF</text>
+  <text x="84" y="432" fill="#a9c6c0" font-family="Arial,sans-serif" font-size="28">Analyze mobile apps in an authorized test lab.</text>
+</svg>
