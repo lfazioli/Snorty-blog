@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">ClamAV malware scanning</title>
+  <desc id="desc">Illustrated shield and file scan representing antivirus inspection.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#17172d"/><stop offset="1" stop-color="#2c1b35"/></linearGradient>
+    <linearGradient id="shield" x2="1" y2="1"><stop stop-color="#ff796e"/><stop offset="1" stop-color="#ffbd62"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="888" cy="253" r="177" fill="#fa756f" opacity=".1"/>
+  <path d="M880 112 1020 163v105c0 91-61 139-140 178-79-39-140-87-140-178V163z" fill="#1b2038" stroke="url(#shield)" stroke-width="11"/>
+  <path d="M880 176v117m0 50v3" stroke="#ffb466" stroke-width="22" stroke-linecap="round"/>
+  <path d="M500 223h105m-105 43h75m-75 43h95" stroke="#746f95" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="613" cy="266" r="64" fill="none" stroke="#f68278" stroke-width="7" stroke-dasharray="14 12"/>
+  <text x="78" y="214" fill="#ff9a79" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">OPEN-SOURCE ANTIVIRUS</text>
+  <text x="78" y="302" fill="#fff3f0" font-family="system-ui,sans-serif" font-size="76" font-weight="700">CLAMAV</text>
+  <text x="80" y="355" fill="#c6b5c3" font-family="system-ui,sans-serif" font-size="26">Scan files. Investigate detections.</text>
+</svg>
