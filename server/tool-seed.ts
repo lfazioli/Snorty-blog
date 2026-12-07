@@ -184,3 +184,42 @@ export const kaliTools = [
     badge: "Kali Linux",
   },
 ];
+
+export const blueTeamTools = [
+  {
+    name: "Suricata",
+    category: "Network monitoring",
+    description: "An open-source network threat detection engine for intrusion detection, prevention, and security monitoring.",
+    howTo: "Start with an offline packet capture or a network you administer. Review alerts and tune rules before considering inline prevention.",
+    href: "https://suricata.io/",
+    image: "/tools/suricata.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Zeek",
+    category: "Network monitoring",
+    description: "A network security monitor that turns observed traffic into detailed logs for investigation and threat hunting.",
+    howTo: "Process a packet capture from your own lab, then review Zeek's connection and protocol logs to understand normal activity.",
+    href: "https://zeek.org/",
+    image: "/tools/zeek.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Greenbone Community Edition",
+    category: "Vulnerability assessment",
+    description: "A vulnerability management platform for identifying and prioritising weaknesses across authorised systems.",
+    howTo: "Set up a scanner in a lab and define only systems you own or have explicit permission to assess; review scan impact before running checks.",
+    href: "https://greenbone.github.io/docs/latest/",
+    image: "/tools/greenbone.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Wazuh",
+    category: "Security monitoring",
+    description: "An open-source security platform for endpoint monitoring, log analysis, threat detection, and compliance checks.",
+    howTo: "Deploy agents only on systems you administer, start with a small test group, and review alerts before changing response settings.",
+    href: "https://wazuh.com/",
+    image: "/tools/wazuh.svg",
+    badge: "Open source",
+  },
+];

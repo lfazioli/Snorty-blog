@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">Zeek network security monitoring</title>
+  <desc id="desc">A network map with connected nodes and traffic records.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1d2b"/><stop offset="1" stop-color="#142d3c"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#5fe4cf"/><stop offset="1" stop-color="#7fa7ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="911" cy="252" r="185" fill="#5fe4cf" opacity=".07"/>
+  <path d="m783 183 94-53 102 56v119l-99 54-100-58z" fill="#102536" stroke="#3b6373" stroke-width="4"/>
+  <path d="m783 183 97 55 99-52m-99 52v121m0-121-97 60m97-60 102 57m-199-57v118m199-118v119" fill="none" stroke="url(#accent)" stroke-width="5" opacity=".9"/>
+  <g fill="#72e5d1" stroke="#133142" stroke-width="8"><circle cx="783" cy="183" r="16"/><circle cx="877" cy="130" r="16"/><circle cx="979" cy="186" r="16"/><circle cx="880" cy="238" r="18"/><circle cx="783" cy="298" r="16"/><circle cx="880" cy="359" r="16"/><circle cx="979" cy="305" r="16"/></g>
+  <text x="78" y="214" fill="#69e1cf" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">NETWORK VISIBILITY</text>
+  <text x="78" y="302" fill="#f1f8ff" font-family="system-ui,sans-serif" font-size="78" font-weight="700">ZEEK</text>
+  <text x="80" y="355" fill="#a9c5d2" font-family="system-ui,sans-serif" font-size="26">Turn traffic into useful logs.</text>
+</svg>
