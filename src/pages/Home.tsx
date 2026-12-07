@@ -76,31 +76,47 @@ export default function Home() {
       {/* YOUTUBE */}
       <section className="relative isolate overflow-hidden rounded-xl border border-red-500/20 bg-gradient-to-br from-panel via-panel to-red-950/30 p-6 sm:p-8 mb-20">
         <div className="absolute -right-10 -top-16 -z-10 h-48 w-48 rounded-full bg-red-500/10 blur-3xl" />
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_220px] md:items-center gap-8">
           <div className="max-w-xl">
             <p className="font-mono text-xs text-red-400 mb-3 tracking-wide">
-              // now on youtube · 01 reel live
+              // featured short · 01 / 01
             </p>
-            <h2 className="text-xl sm:text-2xl font-semibold text-ink mb-2 tracking-tight">
-              A new way to share what I’m building
+            <h2 className="text-xl sm:text-2xl font-semibold text-ink mb-3 tracking-tight">
+              Nmap in 15 seconds
             </h2>
-            <p className="text-sm sm:text-base text-dim leading-relaxed">
-              My YouTube channel is just getting started. The first reel is live—come
-              take a look and follow along as I add more.
+            <p className="text-sm sm:text-base text-dim leading-relaxed mb-6">
+              A quick first look at scanning a network with Nmap. The channel is
+              just getting started—more short videos to come.
             </p>
+            <a
+              href="https://www.youtube.com/shorts/Gl0L1Z-Ffys"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-red-600 text-white text-sm font-medium hover:bg-red-500 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+              Watch on YouTube
+            </a>
           </div>
 
-          <a
-            href="https://www.youtube.com/@lfazioli21"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-red-600 text-white text-sm font-medium hover:bg-red-500 transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
-            </svg>
-            Watch the reel
-          </a>
+          <div className="mx-auto w-full max-w-[220px]">
+            <p className="font-mono text-[10px] text-dim tracking-[0.18em] mb-2 text-center">
+              SNORTY / YOUTUBE SHORTS
+            </p>
+            <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-white/10 bg-black shadow-2xl shadow-red-950/40">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/Gl0L1Z-Ffys?rel=0"
+                title="Nmap in 15 Seconds: Scan a Network Like a Hacker"
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
