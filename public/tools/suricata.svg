@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">Suricata network threat detection</title>
+  <desc id="desc">Network signals flowing through a defensive shield.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#151426"/><stop offset="1" stop-color="#35202d"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff796e"/><stop offset="1" stop-color="#ffb36b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="911" cy="252" r="185" fill="#ff796e" opacity=".08"/>
+  <path d="M903 91 1030 139v106c0 83-55 145-127 180-72-35-127-97-127-180V139z" fill="#211e33" stroke="url(#accent)" stroke-width="8"/>
+  <path d="M804 251h43l24-51 37 108 29-66h61" fill="none" stroke="#ff9d73" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="804" cy="251" r="8" fill="#ffd1a0"/><circle cx="998" cy="242" r="8" fill="#ffd1a0"/>
+  <text x="78" y="214" fill="#ff9c79" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">NETWORK DEFENCE</text>
+  <text x="78" y="302" fill="#f8f5ff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">SURICATA</text>
+  <text x="80" y="355" fill="#c2b9cb" font-family="system-ui,sans-serif" font-size="26">Detect. Inspect. Respond.</text>
+</svg>
