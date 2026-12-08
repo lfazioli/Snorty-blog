@@ -44,3 +44,16 @@ test('every /api rewrite in vercel.json lands on a function that exists', () => 
     );
   }
 });
+
+test('legacy plural post URLs redirect to singular article URLs without matching /posts itself', () => {
+  const { routes } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  const redirect = routes.find((route) => route.src === '/posts/(.+)');
+  assert.ok(redirect, 'vercel.json should redirect legacy /posts/:slug paths');
+  assert.equal(redirect.status, 301);
+  assert.equal(redirect.headers.Location, '/post/$1');
+
+  const pathPattern = new RegExp(`^${redirect.src}$`);
+  assert.equal(pathPattern.test('/posts/how-to-use-tcpdump-for-network-troubleshooting'), true);
+  assert.equal(pathPattern.test('/posts'), false);
+  assert.equal(pathPattern.test('/posts/'), false);
+});
