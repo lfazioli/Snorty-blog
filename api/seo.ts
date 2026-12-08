@@ -46,6 +46,7 @@ async function sitemap(req: VercelRequest, res: VercelResponse) {
     // The toolbox is public, indexable and the only page with substantial
     // original copy outside the posts; it was missing from the sitemap.
     { path: "/tools", priority: "0.8", changefreq: "weekly" },
+    { path: "/videos", priority: "0.8", changefreq: "weekly" },
     { path: "/about", priority: "0.5", changefreq: "monthly" },
     ...rows.map((post) => ({ path: `/post/${encodeURIComponent(post.slug)}`, priority: "0.7", changefreq: "monthly", lastmod: new Date(post.updated_at).toISOString().slice(0, 10) })),
   ];
