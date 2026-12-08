@@ -24,7 +24,34 @@ test('DEV publishing keeps article ownership on DEV and offers canonical cleanup
   assert.doesNotMatch(publisher, /canonical_url:\s*JSON\.stringify\(entry\.canonical_url\)/);
   assert.doesNotMatch(publisher, /Originally published by Lorenzo Fazioli at \[Snorty\]/);
   assert.match(publisher, /REMOVE_DEV_CANONICALS/);
+  assert.match(publisher, /removeCanonicalFromFrontMatter/);
   assert.match(workflow, /remove_canonicals/);
+});
+
+test('canonical cleanup removes only the canonical_url front matter entry', async () => {
+  const { removeCanonicalFromFrontMatter } = await import('../scripts/devto-frontmatter.mjs');
+  const markdown = [
+    '---',
+    'title: Example',
+    'canonical_url: "https://www.snorty.space/posts/example"',
+    'tags: test',
+    '---',
+    '# Example',
+    'canonical_url: keep this body text',
+  ].join('\n');
+
+  assert.equal(
+    removeCanonicalFromFrontMatter(markdown),
+    [
+      '---',
+      'title: Example',
+      'tags: test',
+      '---',
+      '# Example',
+      'canonical_url: keep this body text',
+    ].join('\n'),
+  );
+  assert.equal(removeCanonicalFromFrontMatter('# No front matter'), '# No front matter');
 });
 
 test('RSS fallback exposes only a safe DEV link and basic listing metadata', async () => {

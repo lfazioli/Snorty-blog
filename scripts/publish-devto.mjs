@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { removeCanonicalFromFrontMatter } from "./devto-frontmatter.mjs";
 
 const apiKey = process.env.DEV_API_KEY;
 if (!apiKey) throw new Error("DEV_API_KEY is not configured");
@@ -41,11 +42,25 @@ const existing = due.length || removeCanonicals
   : [];
 
 if (removeCanonicals) {
-  const articlesWithCanonical = existing.filter((article) => article.published && article.canonical_url);
+  const articlesWithCanonical = existing.filter((article) => (
+    article.published
+    && (article.canonical_url?.startsWith("https://www.snorty.space/")
+      || article.canonical_url?.startsWith("https://snorty.space/"))
+  ));
   for (const article of articlesWithCanonical) {
+    const details = await devRequest(`/articles/${article.id}`);
+    if (typeof details.body_markdown !== "string") {
+      throw new Error(`DEV API did not return body_markdown for article ${article.id}`);
+    }
+
     await devRequest(`/articles/${article.id}`, {
       method: "PUT",
-      body: JSON.stringify({ article: { canonical_url: "" } }),
+      body: JSON.stringify({
+        article: {
+          canonical_url: "",
+          body_markdown: removeCanonicalFromFrontMatter(details.body_markdown),
+        },
+      }),
     });
     console.log(`CANONICAL_REMOVED: ${article.title}`);
   }
