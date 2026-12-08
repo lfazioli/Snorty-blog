@@ -45,6 +45,12 @@ test('every public read enforces the server publication deadline, with uncached 
     assert.equal(res.headers['Cache-Control'], 'no-store');
   }
 });
+test('the sitemap includes the public videos page', async () => {
+  const { handler, res } = setup('api/seo.ts', false);
+  await handler({ method: 'GET', query: { kind: 'sitemap' }, headers: { host: 'snorty.space' } }, res);
+  assert.equal(res.code, 200);
+  assert.match(res.body, /<loc>https:\/\/snorty\.space\/videos<\/loc><changefreq>weekly<\/changefreq><priority>0\.8<\/priority>/);
+});
 test('admin can retrieve scheduled content while public scope hides it', async () => {
   for (const file of ['api/posts/index.ts', 'api/tools.ts']) {
     const { handler, calls, res } = setup(file, true);
