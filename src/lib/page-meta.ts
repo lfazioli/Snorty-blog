@@ -1,10 +1,5 @@
-// Every route the SPA answers, described once so that the server can serve the
-// right <head> before React runs and the client can keep it in sync afterwards.
-//
-// Until this existed only /post/:slug was prerendered: /, /posts, /tools and
-// /about all served the same shell, so a crawler saw four indexable pages with
-// an identical <title>, no canonical and no structured data — and any unknown
-// URL answered 200 with the shell, which is a soft 404.
+// Public and admin routes are described once so the server can emit the right
+// <head> before React runs and the client can keep it in sync afterwards.
 
 export type PageDescriptor = {
   path: string;
@@ -87,9 +82,4 @@ export function publicPage(path: string) {
 export function adminPage(path: string): PageDescriptor | null {
   const match = ADMIN_PAGES.find((page) => page.pattern.test(path));
   return match ? { path, title: match.title, description: "Administration area.", noIndex: true } : null;
-}
-
-/** True for the routes api/page.ts serves from the database rather than from here. */
-export function isArticlePath(path: string) {
-  return /^\/post\/[^/]+$/.test(path);
 }

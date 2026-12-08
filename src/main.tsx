@@ -5,7 +5,6 @@ import "./index.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Posts from "./pages/Posts";
-import Post from "./pages/Post";
 import About from "./pages/about";
 import Tools from "./pages/Tools";
 import Videos from "./pages/Videos";
@@ -39,7 +38,6 @@ createRoot(document.getElementById("root")!).render(
         <Suspense fallback={loading}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/post/:slug" element={<Post />} />
             <Route path="/about" element={<About />} />
             <Route path="/dashboard/tools" element={<RequireAdmin><ToolsDashboard /></RequireAdmin>} />
             <Route path="/dashboard/tools/new" element={<RequireAdmin><ToolEditor key="new" /></RequireAdmin>} />
