@@ -31,6 +31,12 @@ export const TOOLS_PAGE: PageDescriptor = {
   description: "A curated collection of tools for networks, OSINT, and web analysis, with quick guides to get started.",
 };
 
+export const VIDEOS_PAGE: PageDescriptor = {
+  path: "/videos",
+  title: "Videos",
+  description: "Watch Snorty's videos about cybersecurity, security tools, and practical development.",
+};
+
 export const ABOUT_PAGE: PageDescriptor = {
   path: "/about",
   title: "About Lorenzo Fazioli",
@@ -42,7 +48,7 @@ export const ABOUT_PAGE: PageDescriptor = {
  * its own descriptor into <Seo />, so the tags the server serves and the ones the
  * client keeps in sync cannot drift apart.
  */
-export const PUBLIC_PAGES: PageDescriptor[] = [HOME_PAGE, POSTS_PAGE, TOOLS_PAGE, ABOUT_PAGE];
+export const PUBLIC_PAGES: PageDescriptor[] = [HOME_PAGE, POSTS_PAGE, TOOLS_PAGE, VIDEOS_PAGE, ABOUT_PAGE];
 
 /**
  * Admin screens. They are real pages, so they must answer 200 rather than the
