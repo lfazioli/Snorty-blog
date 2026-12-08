@@ -10,6 +10,7 @@
     { "src": "/robots\\.txt", "dest": "/api/seo?kind=robots" },
     { "src": "/feed\\.xml", "dest": "/api/seo?kind=feed" },
     { "src": "/rss\\.xml", "status": 301, "headers": { "Location": "/feed.xml" } },
+    { "src": "/posts/(.+)", "status": 301, "headers": { "Location": "/post/$1" } },
     { "src": "/api/auth/(?:register|forgot|reset)/?", "dest": "/api/auth/retired" },
     { "src": "/", "dest": "/api/page?path=/" },
     { "handle": "filesystem" },
