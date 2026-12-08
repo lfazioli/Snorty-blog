@@ -2,7 +2,7 @@
 //
 // Kept free of the DOM and of import.meta.env so that the very same model can be
 // applied to the live document by <Seo /> and serialised into the HTML shell by
-// the /post/:slug prerender function. Social crawlers do not run JavaScript, so
+// api/page.ts. Social crawlers do not run JavaScript, so
 // the tags have to exist in the served markup, not only after hydration.
 
 export const SITE_NAME = "Snorty Blog";

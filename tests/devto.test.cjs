@@ -15,13 +15,29 @@ function load(file, dependencies = {}) {
   return exports;
 }
 
-test('RSS fallback includes the opening paragraph as a plain-text excerpt', async () => {
+test('DEV publishing keeps article ownership on DEV and offers canonical cleanup for existing articles', () => {
+  const calendar = JSON.parse(readFileSync('devto/calendar.json', 'utf8'));
+  const publisher = readFileSync('scripts/publish-devto.mjs', 'utf8');
+  const workflow = readFileSync('.github/workflows/publish-devto.yml', 'utf8');
+  assert.ok(calendar.length > 0);
+  assert.ok(calendar.every((article) => !('canonical_url' in article) && !('source_url' in article)));
+  assert.doesNotMatch(publisher, /canonical_url:\s*JSON\.stringify\(entry\.canonical_url\)/);
+  assert.doesNotMatch(publisher, /Originally published by Lorenzo Fazioli at \[Snorty\]/);
+  assert.match(publisher, /REMOVE_DEV_CANONICALS/);
+  assert.match(workflow, /remove_canonicals/);
+});
+
+test('RSS fallback exposes only a safe DEV link and basic listing metadata', async () => {
   const articleUrl = 'https://dev.to/lfazioli/example-article';
   const rss = `<rss><channel><item>
     <title>Example article</title>
     <link>${articleUrl}</link>
     <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
     <description>&lt;h1&gt;Example article&lt;/h1&gt;&lt;p&gt;The opening paragraph &amp; its details.&lt;/p&gt;&lt;p&gt;A later paragraph.&lt;/p&gt;</description>
+  </item><item>
+    <title>Untrusted URL</title>
+    <link>https://example.com/copied-post</link>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
   </item></channel></rss>`;
   const originalFetch = global.fetch;
   const requests = [];
@@ -49,7 +65,13 @@ test('RSS fallback includes the opening paragraph as a plain-text excerpt', asyn
 
     assert.equal(res.code, 200);
     assert.ok(res.body.posts[0], `${JSON.stringify(res.body)}; requests: ${requests.join(', ')}`);
-    assert.equal(res.body.posts[0].excerpt, 'The opening paragraph & its details.');
+    assert.deepEqual(res.body.posts, [{
+      id: -1,
+      title: 'Example article',
+      published_at: '2026-12-04T08:00:00.000Z',
+      url: articleUrl,
+    }]);
+    assert.equal(requests.length, 2, 'the endpoint should not fetch article pages or copy their content');
   } finally {
     global.fetch = originalFetch;
   }

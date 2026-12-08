@@ -52,10 +52,8 @@ function applyStructuredData(id: string, value: Record<string, unknown>) {
 }
 
 /**
- * Keeps the document head in sync during client-side navigation. For /post/:slug
- * the same metadata is already present in the served HTML (api/post-page.ts) —
- * this updates it in place rather than duplicating it, because every tag is
- * matched by the selector the server used to emit it.
+ * Keeps the document head in sync during client-side navigation. Metadata
+ * already present in the served HTML is updated in place rather than duplicated.
  */
 export default function Seo({ title, description, path = "/", image, type = "website", noIndex = false, article }: SeoProps) {
   // Read through to primitives: an inline `article` object would be a new value

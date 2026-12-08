@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-import PostCard from "../components/PostCard";
 import { TypeAnimation } from "react-type-animation";
 import { apiFetch } from "../lib/api";
 import { Link } from "react-router-dom";
@@ -180,15 +179,19 @@ export default function Home() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {posts.map((p) => (
-            <PostCard
-              key={p.slug}
-              title={p.title}
-              date={p.published_at}
-              image={p.image}
-              slug={p.slug}
-              excerpt={p.excerpt}
-              url={p.url}
-            />
+            <a
+              key={p.url}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group rounded-lg border border-line bg-panel p-4 transition-colors hover:border-signal/50"
+            >
+              <h2 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-signal">
+                {p.title}
+              </h2>
+              <p className="mt-2 text-xs font-mono text-dim">{p.published_at.slice(0, 10)}</p>
+              <span className="mt-3 inline-block text-xs text-signal">Read on DEV.to ↗</span>
+            </a>
           ))}
         </div>
       </section>
