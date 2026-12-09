@@ -1,33 +1,32 @@
 // api/posts/[slug].ts
-// GET            /api/posts/:slug -> single post (unpublished ones are only visible to admin)
+// GET            /api/posts/:slug -> single private site post (admin only)
 // PUT/PATCH      /api/posts/:slug -> update (admin only)
 // DELETE         /api/posts/:slug -> delete (admin only)
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { pool, ensureSchema } from "../../server/db.js";
-import { getSessionFromRequest, requireAdmin } from "../../server/auth.js";
+import { requireAdmin } from "../../server/auth.js";
 
 import { parsePublishAt } from "../../server/publication.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
   try {
-    await ensureSchema();
-
     const { slug } = req.query;
     const slugStr = Array.isArray(slug) ? slug[0] : slug;
     if (!slugStr) return res.status(400).json({ error: "Missing slug" });
 
     if (req.method === "GET") {
-      const session = getSessionFromRequest(req);
-      const isAdmin = session?.role === "admin";
+      const session = requireAdmin(req, res);
+      if (!session) return;
 
+      await ensureSchema();
       const result = await pool.query(
         `SELECT id, slug, title, excerpt, content, image, published, publish_at, created_at, updated_at
-         FROM posts WHERE slug = $1 AND ($2::boolean OR (published = true AND (publish_at IS NULL OR publish_at <= NOW())))`,
-        [slugStr, isAdmin]
+         FROM posts WHERE slug = $1`,
+        [slugStr]
       );
       const post = result.rows[0];
-      if (!post || (!post.published && !isAdmin)) {
+      if (!post) {
         return res.status(404).json({ error: "Post not found" });
       }
       return res.status(200).json({ post });
@@ -36,6 +35,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (req.method === "PUT" || req.method === "PATCH") {
       const session = requireAdmin(req, res);
       if (!session) return;
+      await ensureSchema();
 
       const existing = await pool.query("SELECT id FROM posts WHERE slug = $1", [slugStr]);
       if (existing.rows.length === 0) return res.status(404).json({ error: "Post not found" });
@@ -80,6 +80,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const session = requireAdmin(req, res);
       if (!session) return;
 
+      await ensureSchema();
       await pool.query("DELETE FROM posts WHERE slug = $1", [slugStr]);
       return res.status(200).json({ message: "Post deleted" });
     }

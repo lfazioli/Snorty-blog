@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
 import Layout from "../components/Layout";
-import PostCard from "../components/PostCard";
 import { apiFetch } from "../lib/api";
 import type { DevToPost } from "../types/devto";
 import Seo from "../components/Seo";
@@ -51,15 +50,11 @@ export default function PostsPage() {
     if (!normalizedQuery) return posts;
 
     return posts.filter((post) =>
-      [post.title, post.excerpt]
-        .filter(Boolean)
-        .some((value) =>
-          value
-            .toLocaleLowerCase()
-            .normalize("NFD")
-            .replace(/[\u0300-\u036f]/g, "")
-            .includes(normalizedQuery)
-        )
+      post.title
+        .toLocaleLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .includes(normalizedQuery)
     );
   }, [posts, query]);
 
@@ -109,15 +104,32 @@ export default function PostsPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
         {filteredPosts.map((post) => (
-          <PostCard
-            key={post.slug}
-            title={post.title}
-            date={post.published_at}
-            image={post.image}
-            slug={post.slug}
-            excerpt={post.excerpt}
-            url={post.url}
-          />
+          <a
+            key={post.url}
+            href={post.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-signal/50"
+          >
+            {post.image && (
+              <div className="aspect-video overflow-hidden bg-panel2">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                />
+              </div>
+            )}
+            <div className="p-4">
+              <h2 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-signal">
+                {post.title}
+              </h2>
+              <p className="mt-2 text-xs font-mono text-dim">{post.published_at.slice(0, 10)}</p>
+              <span className="mt-3 inline-block text-xs text-signal">Read on DEV.to ↗</span>
+            </div>
+          </a>
         ))}
       </div>
     </Layout>

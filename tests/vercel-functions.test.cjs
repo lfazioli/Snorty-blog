@@ -44,3 +44,20 @@ test('every /api rewrite in vercel.json lands on a function that exists', () => 
     );
   }
 });
+
+test('legacy article URLs redirect to the DEV article listing without matching /posts itself', () => {
+  const { routes } = JSON.parse(readFileSync('vercel.json', 'utf8'));
+  for (const [source, path] of [
+    ['/posts/(.+)', '/posts/how-to-use-tcpdump-for-network-troubleshooting'],
+    ['/post/(.+)', '/post/how-to-use-tcpdump-for-network-troubleshooting'],
+  ]) {
+    const redirect = routes.find((route) => route.src === source);
+    assert.ok(redirect, `vercel.json should redirect ${source}`);
+    assert.equal(redirect.status, 301);
+    assert.equal(redirect.headers.Location, '/posts');
+    const pathPattern = new RegExp(`^${redirect.src}$`);
+    assert.equal(pathPattern.test(path), true);
+  }
+  assert.equal(new RegExp(`^${routes.find((route) => route.src === '/posts/(.+)').src}$`).test('/posts'), false);
+  assert.equal(new RegExp(`^${routes.find((route) => route.src === '/posts/(.+)').src}$`).test('/posts/'), false);
+});

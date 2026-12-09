@@ -1,6 +1,6 @@
 import { parsePublishAt } from "./publication.js";
 import { pool } from "./db.js";
-import { additionalTools, initialTools, latestTools } from "./tool-seed.js";
+import { additionalTools, blueTeamTools, initialTools, kaliTools, latestTools } from "./tool-seed.js";
 
 let ready: Promise<void> | null = null;
 export function ensureTools(): Promise<void> {
@@ -59,6 +59,30 @@ async function migrate() {
         );
       }
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["curated-tools-v3"]);
+    }
+    const kaliToolsMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["kali-defensive-tools-v4"]);
+    if (!kaliToolsMigration.rowCount) {
+      for (const tool of kaliTools) {
+        await client.query(
+          `INSERT INTO tools (name, category, description, "howTo", href, image, badge)
+           SELECT $1,$2,$3,$4,$5,$6,$7
+           WHERE NOT EXISTS (SELECT 1 FROM tools WHERE href = $5)`,
+          [tool.name, tool.category, tool.description, tool.howTo, tool.href, tool.image, tool.badge],
+        );
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["kali-defensive-tools-v4"]);
+    }
+    const blueTeamToolsMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["blue-team-tools-v5"]);
+    if (!blueTeamToolsMigration.rowCount) {
+      for (const tool of blueTeamTools) {
+        await client.query(
+          `INSERT INTO tools (name, category, description, "howTo", href, image, badge)
+           SELECT $1,$2,$3,$4,$5,$6,$7
+           WHERE NOT EXISTS (SELECT 1 FROM tools WHERE href = $5)`,
+          [tool.name, tool.category, tool.description, tool.howTo, tool.href, tool.image, tool.badge],
+        );
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["blue-team-tools-v5"]);
     }
     await client.query("COMMIT");
   } catch (error) {

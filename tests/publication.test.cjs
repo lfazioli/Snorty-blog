@@ -34,27 +34,48 @@ function setup(file, admin, result = []) {
   const handler = load(file, { '../server/db.js': db, '../../server/db.js': db, '../server/auth.js': auth, '../../server/auth.js': auth, '../../server/publication.js': publication, '../server/tools.js': { ...tools, ensureTools: async () => {} }, '../server/site-url.js': siteUrl, '../src/lib/seo-meta.js': seoMeta }).default;
   return { handler, calls, res: response() };
 }
-test('every public read enforces the server publication deadline, with uncached responses', async () => {
-  // api/seo.ts is one function serving three URLs, so it is exercised once per kind.
-  const reads = [['api/posts/index.ts', {}], ['api/posts/[slug].ts', {}], ['api/post.ts', {}], ['api/tools.ts', {}], ['api/seo.ts', { kind: 'sitemap' }], ['api/seo.ts', { kind: 'feed' }]];
-  for (const [file, query] of reads) {
-    const { handler, calls, res } = setup(file, false);
-    await handler({ method: 'GET', query: { slug: 'test', ...query }, headers: { host: 'snorty.space' } }, res);
-    assert.match(calls[0][0], /published = true/);
-    assert.match(calls[0][0], /publish_at IS NULL OR publish_at <= NOW\(\)/);
+test('site post APIs require admin authentication and do not expose published content', async () => {
+  for (const file of ['api/posts/index.ts', 'api/posts/[slug].ts', 'api/post.ts']) {
+    const { handler, calls, res } = setup(file, false, [{ title: 'Private content', content: 'Not public' }]);
+    await handler({ method: 'GET', query: { slug: 'private' } }, res);
+    assert.equal(res.code, 401, file);
+    assert.equal(calls.length, 0, file);
+    assert.equal(JSON.stringify(res.body).includes('Private content'), false, file);
     assert.equal(res.headers['Cache-Control'], 'no-store');
   }
 });
-test('admin can retrieve scheduled content while public scope hides it', async () => {
+test('public tools still enforce their publication deadline', async () => {
+  const { handler, calls, res } = setup('api/tools.ts', false);
+  await handler({ method: 'GET', query: {} }, res);
+  assert.match(calls[0][0], /published = true/);
+  assert.match(calls[0][0], /publish_at IS NULL OR publish_at <= NOW\(\)/);
+  assert.equal(res.headers['Cache-Control'], 'no-store');
+});
+test('the sitemap includes the public videos page', async () => {
+  const { handler, calls, res } = setup('api/seo.ts', false, [{ slug: 'private-post', updated_at: new Date() }]);
+  await handler({ method: 'GET', query: { kind: 'sitemap' }, headers: { host: 'snorty.space' } }, res);
+  assert.equal(res.code, 200);
+  assert.match(res.body, /<loc>https:\/\/snorty\.space\/videos<\/loc><changefreq>weekly<\/changefreq><priority>0\.8<\/priority>/);
+  assert.doesNotMatch(res.body, /\/post\//);
+  assert.equal(calls.length, 0);
+});
+test('the site feed redirects to the DEV feed instead of publishing local posts', async () => {
+  const { handler, calls, res } = setup('api/seo.ts', false, [{ title: 'Private content' }]);
+  await handler({ method: 'GET', query: { kind: 'feed' }, headers: { host: 'snorty.space' } }, res);
+  assert.equal(res.code, 301);
+  assert.equal(res.headers.Location, 'https://dev.to/feed/lfazioli');
+  assert.equal(calls.length, 0);
+});
+test('admin can retrieve private scheduled content', async () => {
   for (const file of ['api/posts/index.ts', 'api/tools.ts']) {
     const { handler, calls, res } = setup(file, true);
     await handler({ method: 'GET', query: { scope: 'public' } }, res);
-    if (file.includes('posts')) assert.match(calls[0][0], /publish_at <= NOW/);
+    if (file.includes('posts')) assert.doesNotMatch(calls[0][0], /WHERE published = true/);
     else assert.equal(calls[0][1][0], false);
   }
   const { handler, calls, res } = setup('api/posts/[slug].ts', true, [{ published: true, publish_at: '2099-01-01T00:00:00Z' }]);
   await handler({ method: 'GET', query: { slug: 'scheduled' } }, res);
-  assert.equal(calls[0][1][1], true); assert.equal(res.code, 200);
+  assert.deepEqual(calls[0][1], ['scheduled']); assert.equal(res.code, 200);
 });
 test('post and tool create/update save schedules and allow cancelling them', async () => {
   const tool = { name: 'Test', category: 'OSINT', description: 'Text', howTo: 'Steps', href: 'https://example.com', published: true };

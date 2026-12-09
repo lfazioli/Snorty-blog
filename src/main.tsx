@@ -5,9 +5,9 @@ import "./index.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Posts from "./pages/Posts";
-import Post from "./pages/Post";
 import About from "./pages/about";
 import Tools from "./pages/Tools";
+import Videos from "./pages/Videos";
 import NotFound from "./pages/NotFound";
 import RequireAdmin from "./components/RequireAdmin";
 import { AuthProvider } from "./context/AuthContext";
@@ -38,12 +38,12 @@ createRoot(document.getElementById("root")!).render(
         <Suspense fallback={loading}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/post/:slug" element={<Post />} />
             <Route path="/about" element={<About />} />
             <Route path="/dashboard/tools" element={<RequireAdmin><ToolsDashboard /></RequireAdmin>} />
             <Route path="/dashboard/tools/new" element={<RequireAdmin><ToolEditor key="new" /></RequireAdmin>} />
             <Route path="/dashboard/tools/edit/:id" element={<RequireAdmin><ToolEditor /></RequireAdmin>} />
             <Route path="/tools" element={<Tools />} />
+            <Route path="/videos" element={<Videos />} />
             <Route path="/posts" element={<Posts />} />
             <Route path="/login" element={<Login />} />
             <Route

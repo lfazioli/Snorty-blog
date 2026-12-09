@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Layout from "../components/Layout";
-import PostCard from "../components/PostCard";
 import { TypeAnimation } from "react-type-animation";
 import { apiFetch } from "../lib/api";
 import { Link } from "react-router-dom";
@@ -9,15 +8,34 @@ import Seo from "../components/Seo";
 import { HOME_PAGE } from "../lib/page-meta";
 import GitHubProjects from "../components/GitHubProjects";
 
+type YouTubeVideo = {
+  id: string;
+  title: string;
+  publishedAt: string;
+  url: string;
+  thumbnail: string;
+  format: "Video" | "Short";
+};
+
 export default function Home() {
   const [posts, setPosts] = useState<DevToPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [videos, setVideos] = useState<YouTubeVideo[]>([]);
+  const [videosLoading, setVideosLoading] = useState(true);
+  const [videosError, setVideosError] = useState(false);
 
   useEffect(() => {
     apiFetch<{ posts: DevToPost[] }>("/api/devto/posts")
       .then((data) => setPosts(data.posts.slice(0, 3)))
       .catch(() => {})
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    apiFetch<{ videos: YouTubeVideo[] }>("/api/youtube/videos")
+      .then(({ videos: latestVideos }) => setVideos(latestVideos.slice(0, 3)))
+      .catch(() => setVideosError(true))
+      .finally(() => setVideosLoading(false));
   }, []);
 
   return (
@@ -73,6 +91,53 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LATEST VIDEOS */}
+      <section aria-label="Latest videos" className="mb-20">
+        <div className="flex items-center justify-between mb-5">
+          <p className="font-mono text-xs text-signal tracking-wide">// latest videos</p>
+          <Link to="/videos" className="text-xs text-dim hover:text-ink transition-colors">
+            View all →
+          </Link>
+        </div>
+
+        {videosLoading && <p className="text-dim text-sm" role="status">Loading latest videos...</p>}
+        {videosError && <p className="text-dim text-sm" role="alert">Latest videos are temporarily unavailable.</p>}
+        {!videosLoading && !videosError && videos.length === 0 && (
+          <p className="text-dim text-sm">No public videos yet.</p>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {videos.map((video) => (
+            <a
+              key={video.id}
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-signal/50"
+            >
+              <div className="aspect-video overflow-hidden bg-panel2">
+                <img
+                  src={video.thumbnail}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                />
+              </div>
+              <div className="p-4">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] text-red-400">{video.format}</span>
+                  <span className="font-mono text-[10px] text-dim">
+                    {new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(video.publishedAt))}
+                  </span>
+                </div>
+                <h3 className="text-[15px] font-semibold leading-snug text-ink">{video.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       {/* WHAT I DO */}
       <section className="mb-20">
         <p className="font-mono text-xs text-signal mb-3 tracking-wide">// what I do</p>
@@ -114,15 +179,32 @@ export default function Home() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {posts.map((p) => (
-            <PostCard
-              key={p.slug}
-              title={p.title}
-              date={p.published_at}
-              image={p.image}
-              slug={p.slug}
-              excerpt={p.excerpt}
-              url={p.url}
-            />
+            <a
+              key={p.url}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-signal/50"
+            >
+              {p.image && (
+                <div className="aspect-video overflow-hidden bg-panel2">
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                  />
+                </div>
+              )}
+              <div className="p-4">
+                <h2 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-signal">
+                  {p.title}
+                </h2>
+                <p className="mt-2 text-xs font-mono text-dim">{p.published_at.slice(0, 10)}</p>
+                <span className="mt-3 inline-block text-xs text-signal">Read on DEV.to ↗</span>
+              </div>
+            </a>
           ))}
         </div>
       </section>

@@ -13,26 +13,30 @@ new Function('require', 'module', 'exports', code)(
   loaded.exports,
 );
 
-test('uses the current Dev.to page cover when the API omits an article cover', async () => {
+test('returns DEV-provided article covers without fetching individual article pages', async () => {
   const originalFetch = global.fetch;
+  const requests = [];
   const articles = [
     {
       id: 1,
       title: 'Understanding DNS',
-      description: 'DNS overview',
-      cover_image: null,
+      cover_image: 'https://media2.dev.to/dns-cover-edited-by-author.jpg',
       published_at: '2026-12-01T10:00:00Z',
       url: 'https://dev.to/lfazioli/understanding-dns',
-      slug: 'understanding-dns',
     },
     {
       id: 2,
       title: 'Existing cover',
-      description: 'Already has an image',
       cover_image: 'https://images.example.com/original.jpg',
       published_at: '2026-11-30T10:00:00Z',
       url: 'https://dev.to/lfazioli/existing-cover',
-      slug: 'existing-cover',
+    },
+    {
+      id: 3,
+      title: 'Untrusted URL',
+      published_at: '2026-11-29T10:00:00Z',
+      url: 'https://example.com/copied-post',
+      slug: 'copied-post',
     },
   ];
 
@@ -46,14 +50,12 @@ test('uses the current Dev.to page cover when the API omits an article cover', a
 
   global.fetch = async (input) => {
     const url = String(input);
+    requests.push(url);
     if (url.includes('/api/articles?')) {
       return mockResponse(articles);
     }
     if (url.includes('/feed/')) {
       return mockResponse('<rss><channel /></rss>');
-    }
-    if (url === 'https://dev.to/lfazioli/understanding-dns') {
-      return mockResponse('<html><meta property="og:image" content="https://media2.dev.to/changed-cover.jpg"></html>');
     }
     throw new Error(`Unexpected URL: ${url}`);
   };
@@ -71,9 +73,16 @@ test('uses the current Dev.to page cover when the API omits an article cover', a
 
     assert.equal(response.code, 200);
     assert.equal(response.data.posts.length, 2, JSON.stringify(response.data));
-    assert.equal(response.data.posts[0].image, 'https://media2.dev.to/changed-cover.jpg');
+    assert.deepEqual(response.data.posts[0], {
+      id: 1,
+      title: 'Understanding DNS',
+      image: 'https://media2.dev.to/dns-cover-edited-by-author.jpg',
+      published_at: '2026-12-01T10:00:00Z',
+      url: 'https://dev.to/lfazioli/understanding-dns',
+    });
     assert.equal(response.data.posts[1].image, 'https://images.example.com/original.jpg');
     assert.equal(response.data.posts[0].url, 'https://dev.to/lfazioli/understanding-dns');
+    assert.equal(requests.length, 2, 'only the DEV API and RSS feed should be fetched');
   } finally {
     global.fetch = originalFetch;
   }

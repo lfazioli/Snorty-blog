@@ -145,3 +145,81 @@ export const latestTools = [
     badge: "Open source",
   },
 ];
+
+export const kaliTools = [
+  {
+    name: "Autopsy",
+    category: "Digital forensics",
+    description: "A digital forensics platform for examining disk images and investigating files on systems you are authorized to analyze. It is also packaged for Kali Linux.",
+    howTo: "Create a case and add a disk image you own or have permission to examine. Preserve the original evidence and work from a verified copy.",
+    href: "https://www.autopsy.com/",
+    image: "/tools/autopsy.svg",
+    badge: "Kali Linux",
+  },
+  {
+    name: "Lynis",
+    category: "System auditing",
+    description: "A security auditing tool for Unix-like systems that checks local configuration and suggests hardening improvements. Available in Kali Linux.",
+    howTo: "Run an audit on a Linux system you administer, review the suggestions, and apply changes only after checking their impact on your environment.",
+    href: "https://cisofy.com/lynis/",
+    image: "/tools/lynis.svg",
+    badge: "Kali Linux",
+  },
+  {
+    name: "ClamAV",
+    category: "Malware analysis",
+    description: "An open-source antivirus toolkit for detecting malicious files and scanning mail gateways. Available in Kali Linux.",
+    howTo: "Update the signature database, then scan files you own or are authorized to inspect. Treat detections as leads and verify them before taking action.",
+    href: "https://www.clamav.net/",
+    image: "/tools/clamav.svg",
+    badge: "Kali Linux",
+  },
+  {
+    name: "YARA",
+    category: "Malware analysis",
+    description: "A pattern-matching tool for classifying files using readable rules, commonly used in malware research and incident response. Available in Kali Linux.",
+    howTo: "Use trusted rules to examine samples in an isolated lab. Start with files you own or are authorized to analyze and review matches as indicators, not proof.",
+    href: "https://virustotal.github.io/yara/",
+    image: "/tools/yara.svg",
+    badge: "Kali Linux",
+  },
+];
+
+export const blueTeamTools = [
+  {
+    name: "Suricata",
+    category: "Network monitoring",
+    description: "An open-source network threat detection engine for intrusion detection, prevention, and security monitoring.",
+    howTo: "Start with an offline packet capture or a network you administer. Review alerts and tune rules before considering inline prevention.",
+    href: "https://suricata.io/",
+    image: "/tools/suricata.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Zeek",
+    category: "Network monitoring",
+    description: "A network security monitor that turns observed traffic into detailed logs for investigation and threat hunting.",
+    howTo: "Process a packet capture from your own lab, then review Zeek's connection and protocol logs to understand normal activity.",
+    href: "https://zeek.org/",
+    image: "/tools/zeek.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Greenbone Community Edition",
+    category: "Vulnerability assessment",
+    description: "A vulnerability management platform for identifying and prioritising weaknesses across authorised systems.",
+    howTo: "Set up a scanner in a lab and define only systems you own or have explicit permission to assess; review scan impact before running checks.",
+    href: "https://greenbone.github.io/docs/latest/",
+    image: "/tools/greenbone.svg",
+    badge: "Open source",
+  },
+  {
+    name: "Wazuh",
+    category: "Security monitoring",
+    description: "An open-source security platform for endpoint monitoring, log analysis, threat detection, and compliance checks.",
+    howTo: "Deploy agents only on systems you administer, start with a small test group, and review alerts before changing response settings.",
+    href: "https://wazuh.com/",
+    image: "/tools/wazuh.svg",
+    badge: "Open source",
+  },
+];

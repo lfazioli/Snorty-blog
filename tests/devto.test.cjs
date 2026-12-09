@@ -1,0 +1,106 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { transpileModule, ModuleKind, ScriptTarget } = require('typescript');
+
+function load(file, dependencies = {}) {
+  const exports = {};
+  const code = transpileModule(readFileSync(file, 'utf8'), {
+    compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022 },
+  }).outputText;
+  new Function('exports', 'require', code)(exports, (name) => {
+    if (!(name in dependencies)) throw new Error(`Missing dependency ${name}`);
+    return dependencies[name];
+  });
+  return exports;
+}
+
+test('DEV publishing keeps article ownership on DEV and offers canonical cleanup for existing articles', () => {
+  const calendar = JSON.parse(readFileSync('devto/calendar.json', 'utf8'));
+  const publisher = readFileSync('scripts/publish-devto.mjs', 'utf8');
+  const workflow = readFileSync('.github/workflows/publish-devto.yml', 'utf8');
+  assert.ok(calendar.length > 0);
+  assert.ok(calendar.every((article) => !('canonical_url' in article) && !('source_url' in article)));
+  assert.doesNotMatch(publisher, /canonical_url:\s*JSON\.stringify\(entry\.canonical_url\)/);
+  assert.doesNotMatch(publisher, /Originally published by Lorenzo Fazioli at \[Snorty\]/);
+  assert.match(publisher, /REMOVE_DEV_CANONICALS/);
+  assert.match(publisher, /removeCanonicalFromFrontMatter/);
+  assert.match(workflow, /remove_canonicals/);
+});
+
+test('canonical cleanup removes only the canonical_url front matter entry', async () => {
+  const { removeCanonicalFromFrontMatter } = await import('../scripts/devto-frontmatter.mjs');
+  const markdown = [
+    '---',
+    'title: Example',
+    'canonical_url: "https://www.snorty.space/posts/example"',
+    'tags: test',
+    '---',
+    '# Example',
+    'canonical_url: keep this body text',
+  ].join('\n');
+
+  assert.equal(
+    removeCanonicalFromFrontMatter(markdown),
+    [
+      '---',
+      'title: Example',
+      'tags: test',
+      '---',
+      '# Example',
+      'canonical_url: keep this body text',
+    ].join('\n'),
+  );
+  assert.equal(removeCanonicalFromFrontMatter('# No front matter'), '# No front matter');
+});
+
+test('RSS fallback exposes only a safe DEV link and basic listing metadata', async () => {
+  const articleUrl = 'https://dev.to/lfazioli/example-article';
+  const rss = `<rss><channel><item>
+    <title>Example article</title>
+    <link>${articleUrl}</link>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+    <description>&lt;h1&gt;Example article&lt;/h1&gt;&lt;p&gt;The opening paragraph &amp; its details.&lt;/p&gt;&lt;p&gt;A later paragraph.&lt;/p&gt;</description>
+  </item><item>
+    <title>Untrusted URL</title>
+    <link>https://example.com/copied-post</link>
+    <pubDate>Fri, 04 Dec 2026 08:00:00 GMT</pubDate>
+  </item></channel></rss>`;
+  const originalFetch = global.fetch;
+  const requests = [];
+  global.fetch = async (input) => {
+    const url = String(input);
+    requests.push(url);
+    if (url.includes('/api/articles?')) {
+      return { ok: true, json: async () => [] };
+    }
+    if (url.includes('/feed/')) {
+      return { ok: true, text: async () => rss };
+    }
+    return { ok: true, text: async () => '<html></html>' };
+  };
+
+  try {
+    const handler = load('api/devto/posts.ts', {}).default;
+    const res = {
+      headers: {},
+      setHeader(key, value) { this.headers[key] = value; },
+      status(code) { this.code = code; return this; },
+      json(body) { this.body = body; return this; },
+    };
+    await handler({ method: 'GET' }, res);
+
+    assert.equal(res.code, 200);
+    assert.ok(res.body.posts[0], `${JSON.stringify(res.body)}; requests: ${requests.join(', ')}`);
+    assert.deepEqual(res.body.posts, [{
+      id: -1,
+      title: 'Example article',
+      image: null,
+      published_at: '2026-12-04T08:00:00.000Z',
+      url: articleUrl,
+    }]);
+    assert.equal(requests.length, 2, 'the endpoint should not fetch article pages or copy their content');
+  } finally {
+    global.fetch = originalFetch;
+  }
+});
