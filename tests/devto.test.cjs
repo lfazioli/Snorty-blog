@@ -54,8 +54,9 @@ test('canonical cleanup removes only the canonical_url front matter entry', asyn
   assert.equal(removeCanonicalFromFrontMatter('# No front matter'), '# No front matter');
 });
 
-test('RSS fallback exposes only a safe DEV link and basic listing metadata', async () => {
+test('RSS fallback finds the current DEV article cover on the article page', async () => {
   const articleUrl = 'https://dev.to/lfazioli/example-article';
+  const coverUrl = 'https://media.dev.to/current-article-cover.jpg';
   const rss = `<rss><channel><item>
     <title>Example article</title>
     <link>${articleUrl}</link>
@@ -77,7 +78,10 @@ test('RSS fallback exposes only a safe DEV link and basic listing metadata', asy
     if (url.includes('/feed/')) {
       return { ok: true, text: async () => rss };
     }
-    return { ok: true, text: async () => '<html></html>' };
+    if (url === articleUrl) {
+      return { ok: true, text: async () => `<html><meta property="og:image" content="${coverUrl}"></html>` };
+    }
+    throw new Error(`Unexpected URL: ${url}`);
   };
 
   try {
@@ -95,11 +99,12 @@ test('RSS fallback exposes only a safe DEV link and basic listing metadata', asy
     assert.deepEqual(res.body.posts, [{
       id: -1,
       title: 'Example article',
-      image: null,
+      image: coverUrl,
       published_at: '2026-12-04T08:00:00.000Z',
       url: articleUrl,
     }]);
-    assert.equal(requests.length, 2, 'the endpoint should not fetch article pages or copy their content');
+    assert.equal(requests.length, 3);
+    assert.ok(requests.includes(articleUrl));
   } finally {
     global.fetch = originalFetch;
   }
