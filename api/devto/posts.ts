@@ -33,6 +33,40 @@ function isDevToUrl(value: string) {
   }
 }
 
+function parseOpenGraphImage(html: string): string | null {
+  const tag = html.match(/<meta\b(?=[^>]*\bproperty=["']og:image["'])[^>]*>/i)?.[0];
+  const image = tag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+  if (!image) return null;
+
+  const decodedImage = decodeXml(image);
+  try {
+    return ["https:", "http:"].includes(new URL(decodedImage).protocol) ? decodedImage : null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchDevToCover(articleUrl: string): Promise<string | null> {
+  try {
+    const url = new URL(articleUrl);
+    if (url.protocol !== "https:" || url.hostname !== "dev.to") return null;
+
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { Accept: "text/html" },
+    });
+    if (!response.ok) {
+      console.warn("DEVTO_ARTICLE_COVER_ERROR:", response.status, articleUrl);
+      return null;
+    }
+
+    return parseOpenGraphImage(await response.text());
+  } catch (error) {
+    console.warn("DEVTO_ARTICLE_COVER_FETCH_ERROR:", articleUrl, error);
+    return null;
+  }
+}
+
 function parseRssArticles(xml: string): DevToRssArticle[] {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
     .map(([, item]) => {
@@ -104,6 +138,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       });
     } else {
       console.warn("DEVTO_RSS_ERROR:", rssResponse.status, rssResponse.statusText);
+    }
+
+    const postsMissingCovers = [...postsByUrl.values()].filter((post) => !post.image);
+    for (let index = 0; index < postsMissingCovers.length; index += 5) {
+      await Promise.all(
+        postsMissingCovers.slice(index, index + 5).map(async (post) => {
+          const image = await fetchDevToCover(post.url);
+          if (image) postsByUrl.set(post.url, { ...post, image });
+        })
+      );
     }
 
     const posts = [...postsByUrl.values()]
