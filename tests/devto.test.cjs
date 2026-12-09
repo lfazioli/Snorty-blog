@@ -95,6 +95,7 @@ test('RSS fallback exposes only a safe DEV link and basic listing metadata', asy
     assert.deepEqual(res.body.posts, [{
       id: -1,
       title: 'Example article',
+      image: null,
       published_at: '2026-12-04T08:00:00.000Z',
       url: articleUrl,
     }]);

@@ -13,28 +13,23 @@ new Function('require', 'module', 'exports', code)(
   loaded.exports,
 );
 
-test('returns only DEV link metadata and never fetches individual article pages', async () => {
+test('returns DEV-provided article covers without fetching individual article pages', async () => {
   const originalFetch = global.fetch;
   const requests = [];
   const articles = [
     {
       id: 1,
       title: 'Understanding DNS',
-      description: 'DNS overview',
-      cover_image: null,
+      cover_image: 'https://media2.dev.to/dns-cover-edited-by-author.jpg',
       published_at: '2026-12-01T10:00:00Z',
       url: 'https://dev.to/lfazioli/understanding-dns',
-      slug: 'understanding-dns',
-      canonical_url: 'https://www.snorty.space/posts/understanding-dns',
     },
     {
       id: 2,
       title: 'Existing cover',
-      description: 'Already has an image',
       cover_image: 'https://images.example.com/original.jpg',
       published_at: '2026-11-30T10:00:00Z',
       url: 'https://dev.to/lfazioli/existing-cover',
-      slug: 'existing-cover',
     },
     {
       id: 3,
@@ -81,12 +76,11 @@ test('returns only DEV link metadata and never fetches individual article pages'
     assert.deepEqual(response.data.posts[0], {
       id: 1,
       title: 'Understanding DNS',
+      image: 'https://media2.dev.to/dns-cover-edited-by-author.jpg',
       published_at: '2026-12-01T10:00:00Z',
       url: 'https://dev.to/lfazioli/understanding-dns',
     });
-    assert.equal('excerpt' in response.data.posts[0], false);
-    assert.equal('image' in response.data.posts[0], false);
-    assert.equal('canonical_url' in response.data.posts[0], false);
+    assert.equal(response.data.posts[1].image, 'https://images.example.com/original.jpg');
     assert.equal(response.data.posts[0].url, 'https://dev.to/lfazioli/understanding-dns');
     assert.equal(requests.length, 2, 'only the DEV API and RSS feed should be fetched');
   } finally {

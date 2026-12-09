@@ -109,13 +109,26 @@ export default function PostsPage() {
             href={post.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group rounded-lg border border-line bg-panel p-4 transition-colors hover:border-signal/50"
+            className="group block overflow-hidden rounded-lg border border-line bg-panel transition-colors hover:border-signal/50"
           >
-            <h2 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-signal">
-              {post.title}
-            </h2>
-            <p className="mt-2 text-xs font-mono text-dim">{post.published_at.slice(0, 10)}</p>
-            <span className="mt-3 inline-block text-xs text-signal">Read on DEV.to ↗</span>
+            {post.image && (
+              <div className="aspect-video overflow-hidden bg-panel2">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover opacity-90 transition-opacity group-hover:opacity-100"
+                />
+              </div>
+            )}
+            <div className="p-4">
+              <h2 className="text-[15px] font-semibold leading-snug text-ink group-hover:text-signal">
+                {post.title}
+              </h2>
+              <p className="mt-2 text-xs font-mono text-dim">{post.published_at.slice(0, 10)}</p>
+              <span className="mt-3 inline-block text-xs text-signal">Read on DEV.to ↗</span>
+            </div>
           </a>
         ))}
       </div>

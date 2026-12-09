@@ -3,6 +3,7 @@ import type { VercelRequest, VercelResponse } from "@vercel/node";
 interface DevToArticle {
   id: number;
   title: string;
+  cover_image: string | null;
   published_at: string;
   url: string;
 }
@@ -82,9 +83,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const postsByUrl = new Map(
       articles
         .filter((article) => article.title && isDevToUrl(article.url) && !Number.isNaN(Date.parse(article.published_at)))
-        .map(({ id, title, published_at, url }) => [
+        .map(({ id, title, cover_image, published_at, url }) => [
           url,
-          { id, title, published_at, url },
+          { id, title, image: cover_image, published_at, url },
         ])
     );
 
@@ -95,6 +96,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           postsByUrl.set(url, {
             id: -(index + 1),
             title,
+            image: null,
             published_at: new Date(published_at).toISOString(),
             url,
           });
