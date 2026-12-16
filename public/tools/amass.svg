@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Amass authorized asset mapping cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a30"/><stop offset="1" stop-color="#173f4e"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#51e0bd"/><stop offset="1" stop-color="#5abfff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#bce7e1" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#65e3c2" font-family="monospace" font-size="24" letter-spacing="5">AUTHORIZED ASSET MAPPING</text>
+  <text x="76" y="376" fill="#f1fffb" font-family="Arial,sans-serif" font-size="82" font-weight="700">Amass</text>
+  <text x="82" y="432" fill="#b6d2d3" font-family="Arial,sans-serif" font-size="27">Connect public observations to your inventory.</text>
+  <g transform="translate(824 190)">
+    <path d="M175 56 70 122v116l105 64 105-64V122z" fill="#153648" stroke="url(#accent)" stroke-width="6"/>
+    <path d="m175 56 105 66-105 64-105-64zm-105 66v116l105 64V186m105-64v116l-105 64" fill="none" stroke="#6f9fae" stroke-width="5"/>
+    <g fill="#82e6d3" stroke="#0f2534" stroke-width="6">
+      <circle cx="175" cy="56" r="18"/><circle cx="70" cy="122" r="18"/><circle cx="280" cy="122" r="18"/>
+      <circle cx="175" cy="186" r="20" fill="#ffc779"/><circle cx="70" cy="238" r="18"/><circle cx="280" cy="238" r="18"/><circle cx="175" cy="302" r="18"/>
+    </g>
+    <path d="M175 186 70 122m105 64 105-64m-105 64L70 238m105-52 105 52m-105-52v116" stroke="#d4f8ef" stroke-opacity=".75" stroke-width="4"/>
+  </g>
+</svg>

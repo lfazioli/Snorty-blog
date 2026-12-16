@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Atomic Red Team authorized detection testing cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#19182f"/><stop offset="1" stop-color="#482638"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff827f"/><stop offset="1" stop-color="#ffc16e"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#e3c6d1" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#ff9388" font-family="monospace" font-size="24" letter-spacing="5">AUTHORIZED DETECTION TESTS</text>
+  <text x="76" y="376" fill="#fff6f5" font-family="Arial,sans-serif" font-size="66" font-weight="700">Atomic Red Team</text>
+  <text x="82" y="432" fill="#d2bec4" font-family="Arial,sans-serif" font-size="27">Validate controls safely in an isolated lab.</text>
+  <g transform="translate(832 180)">
+    <rect x="22" y="22" width="300" height="300" rx="30" fill="#241c35" stroke="#754354" stroke-width="5"/>
+    <path d="M22 84h300" stroke="#754354" stroke-width="4"/>
+    <circle cx="54" cy="53" r="8" fill="#ff7d86"/><circle cx="80" cy="53" r="8" fill="#ffc16e"/><circle cx="106" cy="53" r="8" fill="#74dfb4"/>
+    <path d="m111 150-37 39 37 39m122-78 37 39-37 39m-42-102-35 126" fill="none" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M85 274h173" stroke="#7f5868" stroke-width="5"/>
+    <circle cx="95" cy="274" r="9" fill="#74dfb4"/><circle cx="171" cy="274" r="9" fill="#ffc16e"/><circle cx="247" cy="274" r="9" fill="#ff7d86"/>
+  </g>
+</svg>

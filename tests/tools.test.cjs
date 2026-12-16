@@ -98,6 +98,7 @@ test('tool migrations add the curated tools once without duplicating existing en
   assert.deepEqual(imageUpdates, [
     ['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload'],
     ...seeds.platformTools.map((tool) => [tool.image, tool.href]),
+    ...seeds.professionalTools.map((tool) => [tool.image, tool.href]),
   ]);
   for (const tool of seeds.kaliTools) {
     assert.ok(inserted.includes(tool.name));
@@ -111,7 +112,11 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.ok(tool.image.startsWith('/tools/'));
     assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
-  for (const tool of seeds.professionalTools) assert.ok(inserted.includes(tool.name));
+  for (const tool of seeds.professionalTools) {
+    assert.ok(inserted.includes(tool.name));
+    assert.ok(tool.image.startsWith('/tools/'));
+    assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
+  }
   for (const tool of seeds.platformTools) {
     assert.ok(inserted.includes(tool.name));
     assert.match(tool.href, /^https:\/\//);
@@ -119,5 +124,5 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.ok(tool.image.startsWith('/tools/'));
     assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
-  assert.equal(applied.size, 9);
+  assert.equal(applied.size, 10);
 });

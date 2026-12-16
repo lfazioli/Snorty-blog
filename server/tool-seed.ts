@@ -231,7 +231,7 @@ export const professionalTools = [
     description: "A fast, template-based scanner for finding known issues in applications and services you own or are authorized to assess.",
     howTo: "Run a small scan against a local lab or approved target, start with the relevant community templates, and review every match before reporting it.",
     href: "https://github.com/projectdiscovery/nuclei",
-    image: "",
+    image: "/tools/nuclei.svg",
     badge: "Open source",
   },
   {
@@ -240,7 +240,7 @@ export const professionalTools = [
     description: "Maps external assets and relationships by combining DNS, certificates, and public observations.",
     howTo: "Use Amass only for domains you own or are authorized to investigate, then validate discovered hosts through your own inventory.",
     href: "https://github.com/owasp-amass/amass",
-    image: "",
+    image: "/tools/amass.svg",
     badge: "OWASP",
   },
   {
@@ -249,7 +249,7 @@ export const professionalTools = [
     description: "An OWASP platform for continuously monitoring software bill-of-materials data and known component vulnerabilities.",
     howTo: "Generate an SBOM from a repository or build pipeline you control, upload it to Dependency-Track, and review policy violations and vulnerable components.",
     href: "https://dependencytrack.org/",
-    image: "",
+    image: "/tools/dependency-track.svg",
     badge: "OWASP",
   },
   {
@@ -258,7 +258,7 @@ export const professionalTools = [
     description: "Detects unexpected behavior in containers and Linux hosts by monitoring system calls and runtime events.",
     howTo: "Deploy Falco in a test cluster, start with the default rules, and tune alerts against known-good workloads before expanding coverage.",
     href: "https://falco.org/",
-    image: "",
+    image: "/tools/falco.svg",
     badge: "Open source",
   },
   {
@@ -267,7 +267,7 @@ export const professionalTools = [
     description: "A knowledge base of adversary tactics and techniques used to structure threat research and defensive coverage.",
     howTo: "Map observed alerts or threat reports to techniques, then identify useful detections and gaps in your own environment.",
     href: "https://attack.mitre.org/",
-    image: "",
+    image: "/tools/mitre-attack.svg",
     badge: "Framework",
   },
   {
@@ -276,7 +276,7 @@ export const professionalTools = [
     description: "Provides small, mapped security tests for evaluating whether endpoint and detection controls behave as expected.",
     howTo: "Only execute tests on isolated systems you administer, select a single technique, obtain approval, and review telemetry and logs afterward.",
     href: "https://atomicredteam.io/",
-    image: "",
+    image: "/tools/atomic-red-team.svg",
     badge: "Open source",
   },
 ];

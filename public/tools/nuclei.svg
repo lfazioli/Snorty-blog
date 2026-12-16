@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Nuclei authorized vulnerability assessment cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101a31"/><stop offset="1" stop-color="#253b65"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#62ddff"/><stop offset="1" stop-color="#8f9cff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#bfd3ef" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#68dfff" font-family="monospace" font-size="24" letter-spacing="5">AUTHORIZED SECURITY CHECKS</text>
+  <text x="76" y="376" fill="#f3f7ff" font-family="Arial,sans-serif" font-size="82" font-weight="700">Nuclei</text>
+  <text x="82" y="432" fill="#b9c9df" font-family="Arial,sans-serif" font-size="27">Review known patterns in approved targets.</text>
+  <g transform="translate(837 174)">
+    <rect x="22" y="22" width="296" height="296" rx="34" fill="#141f38" stroke="#52658d" stroke-width="5"/>
+    <circle cx="170" cy="170" r="95" fill="#202c4c" stroke="url(#accent)" stroke-width="7"/>
+    <circle cx="170" cy="170" r="58" fill="none" stroke="#6b8ebd" stroke-width="5" stroke-dasharray="7 12"/>
+    <circle cx="170" cy="170" r="21" fill="#75e7dc"/>
+    <path d="M170 44v46m0 160v46M44 170h46m160 0h46M80 80l33 33m114 114 33 33m0-180-33 33m-114 114-33 33" stroke="#9ab2da" stroke-width="5" stroke-linecap="round"/>
+    <path d="m222 118 26 26-55 55-26-26z" fill="#ffc77b" stroke="#fff0d6" stroke-width="4"/>
+    <path d="m186 198-14 40 40-14" fill="#ffc77b"/>
+  </g>
+</svg>
