@@ -25,7 +25,31 @@ test('DEV publishing keeps article ownership on DEV and offers canonical cleanup
   assert.doesNotMatch(publisher, /Originally published by Lorenzo Fazioli at \[Snorty\]/);
   assert.match(publisher, /REMOVE_DEV_CANONICALS/);
   assert.match(publisher, /removeCanonicalFromFrontMatter/);
+  assert.match(publisher, /entry\.body_file/);
   assert.match(workflow, /remove_canonicals/);
+});
+
+test('December 17–27 contains ten long-form articles and leaves Christmas free', () => {
+  const calendar = JSON.parse(readFileSync('devto/calendar.json', 'utf8'));
+  const scheduled = calendar.filter((article) => (
+    article.date >= '2026-12-17' && article.date <= '2026-12-27'
+  ));
+  const expectedDates = [
+    '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21',
+    '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-26', '2026-12-27',
+  ];
+
+  assert.deepEqual(scheduled.map((article) => article.date), expectedDates);
+  for (const [index, article] of scheduled.entries()) {
+    assert.ok(article.body_file, `${article.title} must have a body file`);
+    const body = readFileSync(article.body_file, 'utf8');
+    assert.ok(body.trim().split(/\s+/).length > 800, `${article.title} should be long-form`);
+    assert.ok(body.startsWith(`# ${article.title}\n`), `${article.title} heading should match its schedule`);
+    assert.ok(article.tags.length > 0);
+    const coverPath = `public/devto-covers/${28 + index}.jpg`;
+    assert.doesNotThrow(() => readFileSync(coverPath));
+    assert.equal(article.cover_image, `https://www.snorty.space/devto-covers/${28 + index}.jpg`);
+  }
 });
 
 test('canonical cleanup removes only the canonical_url front matter entry', async () => {
