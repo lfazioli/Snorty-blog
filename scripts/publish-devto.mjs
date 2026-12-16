@@ -85,7 +85,13 @@ for (const entry of due) {
 
   const calendarIndex = calendar.findIndex((item) => item.title === entry.title) + 1;
   const coverImage = `https://www.snorty.space/devto-covers/${String(calendarIndex).padStart(2, "0")}.jpg`;
-  const bodyMarkdown = `---\ntitle: ${JSON.stringify(entry.title)}\npublished: true\ndescription: ${JSON.stringify(entry.title)}\ntags: ${entry.tags.join(", ")}\ncover_image: ${JSON.stringify(coverImage)}\n---\n${entry.body_markdown}`;
+  const articleBody = entry.body_file
+    ? await readFile(entry.body_file, "utf8")
+    : entry.body_markdown;
+  if (typeof articleBody !== "string" || !articleBody.trim()) {
+    throw new Error(`Missing article body for "${entry.title}"`);
+  }
+  const bodyMarkdown = `---\ntitle: ${JSON.stringify(entry.title)}\npublished: true\ndescription: ${JSON.stringify(entry.excerpt)}\ntags: ${entry.tags.join(", ")}\ncover_image: ${JSON.stringify(coverImage)}\n---\n${articleBody}`;
 
   const articlePayload = {
     title: entry.title,

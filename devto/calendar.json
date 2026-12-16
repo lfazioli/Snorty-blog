@@ -281,5 +281,85 @@
       "kali"
     ],
     "body_markdown": "Running Kali Linux inside VirtualBox gives you a full, isolated environment — safe, disposable, and flexible. Choose ISO for full control or OVA for quick setup.\n\n##  Option 1 — Install from ISO\n\nInstallare Kali su VirtualBox da zero — massima personalizzazione:\n\n1. Create a new VM: Type Linux → Debian (64‑bit)\n2. RAM: 2048MB min (4096MB recommended)\n3. Disk: VDI, dynamically allocated, 20‑30 GB\n4. Attach Kali ISO and start → choose **Graphical Install**\n5. Configure language, keyboard, user/password\n6. Partition: guided → install GRUB → reboot\n7. Update system: `sudo apt update && sudo apt upgrade -y`\n\n![Kali Linux logo](https://images2.alphacoders.com/480/thumb-1920-480538.png)\n\n## Option 2 — Use Prebuilt OVA\n\nPer partire subito: importa la VM pre‑configurata su VirtualBox con pochi click.\n\n- Download OVA dal sito ufficiale di Kali.\n- VirtualBox → File → Import Appliance → seleziona il file `.ova`\n- Start VM, login con default credentials e un update rapido.\n\n## Recommendations\n\n- Video Memory: 128 MB+, abilita 3D se necessario\n- Processors: 2+ cores (se l'host lo consente)\n- Network: NAT per internet facile, Bridged per visibilità LAN\n- Guest Additions (opzionale): migliorano clipboard condivisa e drag-drop\n\n**With this setup you'll have a clean, isolated lab: ISO = control, OVA = speed. Test ethically, experiment freely.**\n"
+  },
+  {
+    "date": "2026-12-17",
+    "title": "Security Logging for Small Web Apps: What to Record and What to Leave Out",
+    "excerpt": "Build useful security logs for a small web app while keeping credentials and unnecessary personal data out of your records.",
+    "cover_image": "https://www.snorty.space/devto-covers/28.jpg",
+    "tags": ["cybersecurity", "logging", "webdev"],
+    "body_file": "devto/articles/2026-12-17-security-logging.md"
+  },
+  {
+    "date": "2026-12-18",
+    "title": "Software Supply Chain Security: A Practical Guide to Dependencies, SBOMs, and Builds",
+    "excerpt": "Learn how to inventory dependencies, protect build pipelines, and respond when a software component becomes risky.",
+    "cover_image": "https://www.snorty.space/devto-covers/29.jpg",
+    "tags": ["security", "supplychain", "dependencies"],
+    "body_file": "devto/articles/2026-12-18-software-supply-chain-security.md"
+  },
+  {
+    "date": "2026-12-19",
+    "title": "Passkeys Explained: How WebAuthn Makes Sign-In More Resistant to Phishing",
+    "excerpt": "Understand how passkeys work, what they protect against, and how to plan safe enrollment and account recovery.",
+    "cover_image": "https://www.snorty.space/devto-covers/30.jpg",
+    "tags": ["security", "passkeys", "authentication"],
+    "body_file": "devto/articles/2026-12-19-passkeys-webauthn.md"
+  },
+  {
+    "date": "2026-12-20",
+    "title": "Threat Modeling a Small Web App: A Practical STRIDE Walkthrough",
+    "excerpt": "Use assets, trust boundaries, and STRIDE prompts to turn security assumptions into design decisions and tests.",
+    "cover_image": "https://www.snorty.space/devto-covers/31.jpg",
+    "tags": ["security", "threatmodeling", "webdev"],
+    "body_file": "devto/articles/2026-12-20-threat-modeling-small-web-app.md"
+  },
+  {
+    "date": "2026-12-21",
+    "title": "Cloud Security Basics: Applying Least Privilege to People, Services, and Deployments",
+    "excerpt": "A practical guide to clearer cloud access for people, workloads, and deployment pipelines.",
+    "cover_image": "https://www.snorty.space/devto-covers/32.jpg",
+    "tags": ["cloud", "security", "devops"],
+    "body_file": "devto/articles/2026-12-21-cloud-iam-least-privilege.md"
+  },
+  {
+    "date": "2026-12-22",
+    "title": "A Compromised Account: A Calm, Practical Plan for the First Hour",
+    "excerpt": "A step-by-step defensive response for regaining account control, preserving evidence, and protecting connected services.",
+    "cover_image": "https://www.snorty.space/devto-covers/33.jpg",
+    "tags": ["cybersecurity", "incidentresponse", "accountsecurity"],
+    "body_file": "devto/articles/2026-12-22-compromised-account-first-hour.md"
+  },
+  {
+    "date": "2026-12-23",
+    "title": "Secure API Design: A Defensive Checklist for Authentication, Authorization, and Data",
+    "excerpt": "Design APIs with server-side authorization, validated input, minimal responses, useful logs, and clear failure behavior.",
+    "cover_image": "https://www.snorty.space/devto-covers/34.jpg",
+    "tags": ["api", "security", "webdev"],
+    "body_file": "devto/articles/2026-12-23-secure-api-design.md"
+  },
+  {
+    "date": "2026-12-24",
+    "title": "Container Security from Build to Runtime: A Practical Checklist",
+    "excerpt": "Protect container images, build credentials, deployment permissions, and runtime behavior through the full lifecycle.",
+    "cover_image": "https://www.snorty.space/devto-covers/35.jpg",
+    "tags": ["containers", "devops", "security"],
+    "body_file": "devto/articles/2026-12-24-container-security-lifecycle.md"
+  },
+  {
+    "date": "2026-12-26",
+    "title": "Privacy-First Security Monitoring: Detecting Risk Without Collecting Everything",
+    "excerpt": "Build security monitoring that is useful to responders, proportionate, access-controlled, and respectful of privacy.",
+    "cover_image": "https://www.snorty.space/devto-covers/36.jpg",
+    "tags": ["privacy", "security", "monitoring"],
+    "body_file": "devto/articles/2026-12-26-privacy-first-security-monitoring.md"
+  },
+  {
+    "date": "2026-12-27",
+    "title": "Backups That Survive Ransomware: Build a Recovery Plan You Can Prove",
+    "excerpt": "Create protected backups, set realistic recovery targets, and test that your restoration process actually works.",
+    "cover_image": "https://www.snorty.space/devto-covers/37.jpg",
+    "tags": ["security", "backups", "ransomware"],
+    "body_file": "devto/articles/2026-12-27-ransomware-resilient-backups.md"
   }
 ]
