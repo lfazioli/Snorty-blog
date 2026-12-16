@@ -18,7 +18,7 @@ export default function About() {
       <div className="flex flex-col md:flex-row items-start gap-8 mb-14">
         <img
           src={logo}
-          alt="Logo"
+          alt="Lorenzo working at his laptop"
           className="w-28 h-28 rounded-full object-cover border border-line shrink-0"
         />
 

@@ -91,10 +91,10 @@ test('tool migrations add the curated tools once without duplicating existing en
     return { rowCount: 0 };
   } };
   const seeds = load('server/tool-seed.ts', {});
-  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools, latestTools: seeds.latestTools, kaliTools: seeds.kaliTools, blueTeamTools: seeds.blueTeamTools, professionalTools: seeds.professionalTools } };
+  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools, latestTools: seeds.latestTools, kaliTools: seeds.kaliTools, blueTeamTools: seeds.blueTeamTools, professionalTools: seeds.professionalTools, platformTools: seeds.platformTools } };
   await load('server/tools.ts', dependencies).ensureTools();
   await load('server/tools.ts', dependencies).ensureTools();
-  assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length + seeds.kaliTools.length + seeds.blueTeamTools.length + seeds.professionalTools.length);
+  assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length + seeds.kaliTools.length + seeds.blueTeamTools.length + seeds.professionalTools.length + seeds.platformTools.length);
   assert.deepEqual(imageUpdates, [['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload']]);
   for (const tool of seeds.kaliTools) {
     assert.ok(inserted.includes(tool.name));
@@ -109,5 +109,10 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
   for (const tool of seeds.professionalTools) assert.ok(inserted.includes(tool.name));
-  assert.equal(applied.size, 7);
+  for (const tool of seeds.platformTools) {
+    assert.ok(inserted.includes(tool.name));
+    assert.match(tool.href, /^https:\/\//);
+    assert.ok(tool.badge);
+  }
+  assert.equal(applied.size, 8);
 });
