@@ -95,7 +95,10 @@ test('tool migrations add the curated tools once without duplicating existing en
   await load('server/tools.ts', dependencies).ensureTools();
   await load('server/tools.ts', dependencies).ensureTools();
   assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length + seeds.kaliTools.length + seeds.blueTeamTools.length + seeds.professionalTools.length + seeds.platformTools.length);
-  assert.deepEqual(imageUpdates, [['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload']]);
+  assert.deepEqual(imageUpdates, [
+    ['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload'],
+    ...seeds.platformTools.map((tool) => [tool.image, tool.href]),
+  ]);
   for (const tool of seeds.kaliTools) {
     assert.ok(inserted.includes(tool.name));
     assert.equal(tool.badge, 'Kali Linux');
@@ -113,6 +116,8 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.ok(inserted.includes(tool.name));
     assert.match(tool.href, /^https:\/\//);
     assert.ok(tool.badge);
+    assert.ok(tool.image.startsWith('/tools/'));
+    assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
-  assert.equal(applied.size, 8);
+  assert.equal(applied.size, 9);
 });

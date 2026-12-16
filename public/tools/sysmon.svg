@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Sysmon event monitoring cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111b32"/><stop offset="1" stop-color="#183c58"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#4be0c2"/><stop offset="1" stop-color="#58a7ff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#b3d3ee" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#65e0c3" font-family="monospace" font-size="24" letter-spacing="5">WINDOWS EVENT LOGS</text>
+  <text x="76" y="376" fill="#f3f8ff" font-family="Arial,sans-serif" font-size="76" font-weight="700">Sysmon</text>
+  <text x="82" y="432" fill="#b9c9dc" font-family="Arial,sans-serif" font-size="27">Record activity. Build a clearer timeline.</text>
+  <g transform="translate(820 190)">
+    <rect width="370" height="320" rx="28" fill="#121f36" stroke="#385878" stroke-width="5"/>
+    <path d="M36 72h298M36 125h298M36 178h298M36 231h298" stroke="#34506c" stroke-width="4"/>
+    <circle cx="68" cy="98" r="12" fill="#59e0be"/><circle cx="68" cy="151" r="12" fill="#6cb9ff"/><circle cx="68" cy="204" r="12" fill="#ffc16e"/><circle cx="68" cy="257" r="12" fill="#59e0be"/>
+    <path d="M104 98h120m-120 53h180m-180 53h143m-143 53h205" stroke="#c3d5e5" stroke-width="9" stroke-linecap="round" opacity=".82"/>
+    <path d="M278 85v167" stroke="url(#accent)" stroke-width="5" stroke-dasharray="7 12"/>
+    <rect x="260" y="116" width="88" height="30" rx="15" fill="#1d5e65"/><rect x="260" y="222" width="88" height="30" rx="15" fill="#244d78"/>
+  </g>
+</svg>

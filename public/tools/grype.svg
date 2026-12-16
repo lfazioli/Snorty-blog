@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Grype vulnerability scanning cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10202e"/><stop offset="1" stop-color="#174456"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#55d6ff"/><stop offset="1" stop-color="#7c9cff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#b8e3f2" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#65dfff" font-family="monospace" font-size="24" letter-spacing="5">DEPENDENCY SECURITY</text>
+  <text x="76" y="376" fill="#f2fbff" font-family="Arial,sans-serif" font-size="80" font-weight="700">Grype</text>
+  <text x="82" y="432" fill="#b6cfdd" font-family="Arial,sans-serif" font-size="27">Find known risks in packages and images.</text>
+  <g transform="translate(830 190)">
+    <path d="m170 24 126 72v144l-126 72-126-72V96z" fill="#153247" stroke="url(#accent)" stroke-width="8" stroke-linejoin="round"/>
+    <path d="m44 96 126 73 126-73M170 169v143" fill="none" stroke="#74dbf8" stroke-width="7"/>
+    <circle cx="170" cy="169" r="27" fill="#ffbd72"/>
+    <path d="M170 153v20m0 10v2" stroke="#26364a" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="285" cy="251" r="47" fill="#182c46" stroke="#9bb6ff" stroke-width="7"/>
+    <path d="m319 285 42 42" stroke="#9bb6ff" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

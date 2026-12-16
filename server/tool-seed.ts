@@ -288,7 +288,7 @@ export const platformTools = [
     description: "A collection of Windows utilities for inspecting processes, startup items, network connections, and system activity.",
     howTo: "Download the suite from Microsoft and use tools such as Process Explorer or Autoruns on a Windows system you administer; verify unfamiliar entries before changing them.",
     href: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite",
-    image: "",
+    image: "/tools/sysinternals.svg",
     badge: "Windows",
   },
   {
@@ -297,7 +297,7 @@ export const platformTools = [
     description: "A Windows system service that records detailed process and network activity in the Windows Event Log.",
     howTo: "Install it on a test or managed Windows device, begin with a reviewed configuration, and forward events to a log platform you control.",
     href: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon",
-    image: "",
+    image: "/tools/sysmon.svg",
     badge: "Windows",
   },
   {
@@ -306,7 +306,7 @@ export const platformTools = [
     description: "A free, open-source macOS firewall that alerts when applications attempt outgoing network connections.",
     howTo: "Install it from Objective-See, review each connection prompt, and allow only applications you recognise and trust.",
     href: "https://objective-see.org/products/lulu.html",
-    image: "",
+    image: "/tools/lulu.svg",
     badge: "macOS",
   },
   {
@@ -315,7 +315,7 @@ export const platformTools = [
     description: "An Objective-See utility that inventories common locations where software can persist on macOS.",
     howTo: "Run it on your own Mac and review flagged items carefully; a detection is a lead to investigate, not proof of malware.",
     href: "https://objective-see.org/products/knockknock.html",
-    image: "",
+    image: "/tools/knockknock.svg",
     badge: "macOS",
   },
   {
@@ -324,7 +324,7 @@ export const platformTools = [
     description: "An open-source endpoint visibility framework that lets administrators query operating-system state using SQL.",
     howTo: "Try the interactive shell on a device you administer, use read-only queries first, and protect any collected inventory as sensitive data.",
     href: "https://osquery.io/",
-    image: "",
+    image: "/tools/osquery.svg",
     badge: "Windows · macOS · Linux",
   },
   {
@@ -333,7 +333,7 @@ export const platformTools = [
     description: "An open-source digital forensics and incident response platform for collecting and analysing endpoint evidence.",
     howTo: "Deploy it only in an environment you administer, test collection artifacts on lab machines, and restrict access to collected evidence.",
     href: "https://docs.velociraptor.app/",
-    image: "",
+    image: "/tools/velociraptor.svg",
     badge: "Windows · macOS · Linux",
   },
   {
@@ -342,7 +342,7 @@ export const platformTools = [
     description: "An open-source scanner that identifies known vulnerabilities in container images, filesystems, and software packages.",
     howTo: "Scan an image or project you own, review affected package versions and fix availability, then rebuild and scan again.",
     href: "https://github.com/anchore/grype",
-    image: "",
+    image: "/tools/grype.svg",
     badge: "Open source",
   },
   {
@@ -351,7 +351,7 @@ export const platformTools = [
     description: "An open-source framework for checking system configuration against security baselines and compliance content.",
     howTo: "Run a read-only evaluation on a Linux system you administer, review the report, and test any suggested remediation before applying it.",
     href: "https://www.open-scap.org/",
-    image: "",
+    image: "/tools/openscap.svg",
     badge: "Linux",
   },
 ];

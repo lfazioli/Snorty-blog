@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">LuLu macOS firewall cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#15142b"/><stop offset="1" stop-color="#35234a"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ff78b7"/><stop offset="1" stop-color="#9d8aff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#d3b9eb" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#ff8bc5" font-family="monospace" font-size="24" letter-spacing="5">MACOS NETWORK CONTROL</text>
+  <text x="76" y="376" fill="#fff5fb" font-family="Arial,sans-serif" font-size="80" font-weight="700">LuLu</text>
+  <text x="82" y="432" fill="#c6bbd4" font-family="Arial,sans-serif" font-size="27">See which apps reach the network.</text>
+  <g transform="translate(835 178)">
+    <circle cx="165" cy="180" r="157" fill="#ff78b7" opacity=".08"/>
+    <path d="m165 25 120 52v93c0 84-49 140-120 174-71-34-120-90-120-174V77z" fill="#211e3a" stroke="url(#accent)" stroke-width="9"/>
+    <path d="M165 79v210" stroke="#f8d7ed" stroke-width="8" stroke-linecap="round"/>
+    <path d="M95 147h48m44 0h48M95 205h48m44 0h48" stroke="#c7b9d8" stroke-width="8" stroke-linecap="round"/>
+    <path d="M114 119v-27m0 0-13 13m13-13 13 13m108 115v27m0 0-13-13m13 13 13-13" fill="none" stroke="#ff9bcf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="165" cy="176" r="17" fill="#ff94c9"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">osquery endpoint visibility cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0e202e"/><stop offset="1" stop-color="#174641"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#4ee0a4"/><stop offset="1" stop-color="#5ed5ff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#b1ead4" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#68e5b4" font-family="monospace" font-size="24" letter-spacing="5">CROSS-PLATFORM VISIBILITY</text>
+  <text x="76" y="376" fill="#f2fff9" font-family="Arial,sans-serif" font-size="78" font-weight="700">osquery</text>
+  <text x="82" y="432" fill="#b7d3c8" font-family="Arial,sans-serif" font-size="27">Ask your endpoints questions with SQL.</text>
+  <g transform="translate(815 190)">
+    <rect width="380" height="318" rx="27" fill="#102a2b" stroke="#39766d" stroke-width="5"/>
+    <path d="M0 63h380" stroke="#39766d" stroke-width="4"/>
+    <circle cx="34" cy="31" r="8" fill="#ff8193"/><circle cx="62" cy="31" r="8" fill="#ffc76d"/><circle cx="90" cy="31" r="8" fill="#69e1ad"/>
+    <text x="32" y="113" fill="#76edbe" font-family="monospace" font-size="21">SELECT name, version</text>
+    <text x="32" y="150" fill="#d2e7df" font-family="monospace" font-size="19">FROM programs</text>
+    <text x="32" y="187" fill="#d2e7df" font-family="monospace" font-size="19">WHERE publisher IS NOT NULL;</text>
+    <path d="M32 218h316" stroke="#39766d" stroke-width="3"/>
+    <rect x="32" y="238" width="316" height="42" rx="9" fill="#173d3a"/>
+    <circle cx="55" cy="259" r="7" fill="#69e1ad"/>
+    <path d="M78 259h111m21 0h113" stroke="#b8d9cf" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

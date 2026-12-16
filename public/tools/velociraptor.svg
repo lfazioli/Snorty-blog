@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Velociraptor digital forensics cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#161b36"/><stop offset="1" stop-color="#3c2853"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ffb55e"/><stop offset="1" stop-color="#ff6fa7"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#dfc5e8" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#ffbb70" font-family="monospace" font-size="24" letter-spacing="5">DIGITAL FORENSICS &amp; IR</text>
+  <text x="76" y="376" fill="#fff7fc" font-family="Arial,sans-serif" font-size="72" font-weight="700">Velociraptor</text>
+  <text x="82" y="432" fill="#c9bfd7" font-family="Arial,sans-serif" font-size="27">Collect evidence. Investigate with care.</text>
+  <g transform="translate(830 180)">
+    <rect x="36" y="40" width="260" height="300" rx="24" fill="#241f3d" stroke="#73517a" stroke-width="5"/>
+    <path d="M88 105h156M88 147h112M88 189h142" stroke="#bfadc9" stroke-width="10" stroke-linecap="round"/>
+    <path d="M88 257h90" stroke="#ffbd72" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="218" cy="253" r="44" fill="#3d294d" stroke="url(#accent)" stroke-width="7"/>
+    <path d="m250 285 55 55" stroke="#ffc078" stroke-width="13" stroke-linecap="round"/>
+    <path d="M77 72h50" stroke="#77e0c4" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="69" cy="105" r="7" fill="#ff849c"/><circle cx="69" cy="147" r="7" fill="#77e0c4"/><circle cx="69" cy="189" r="7" fill="#77e0c4"/>
+  </g>
+</svg>

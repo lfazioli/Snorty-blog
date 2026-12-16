@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">OpenSCAP Linux compliance cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122235"/><stop offset="1" stop-color="#21433f"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#63e0b0"/><stop offset="1" stop-color="#9edb7b"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#c3e2d4" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#78e6b9" font-family="monospace" font-size="24" letter-spacing="5">LINUX COMPLIANCE</text>
+  <text x="76" y="376" fill="#f5fff9" font-family="Arial,sans-serif" font-size="76" font-weight="700">OpenSCAP</text>
+  <text x="82" y="432" fill="#bdd5c9" font-family="Arial,sans-serif" font-size="27">Check systems against security baselines.</text>
+  <g transform="translate(850 174)">
+    <path d="m145 28 120 51v94c0 83-47 139-120 176-73-37-120-93-120-176V79z" fill="#18383a" stroke="url(#accent)" stroke-width="9"/>
+    <path d="m91 135 20 21 38-41m-58 94 20 21 38-41m23-55h47m-47 75h47" fill="none" stroke="#dbf7e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m91 265 20 21 38-41" fill="none" stroke="#dbf7e8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M181 266h47" stroke="#b8d8c6" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>
