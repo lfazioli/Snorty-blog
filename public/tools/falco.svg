@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Falco runtime security monitoring cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b32"/><stop offset="1" stop-color="#17484b"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#58e1bd"/><stop offset="1" stop-color="#63c7ff"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#c2e8e0" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#68e5c4" font-family="monospace" font-size="24" letter-spacing="5">RUNTIME DETECTION</text>
+  <text x="76" y="376" fill="#f2fffc" font-family="Arial,sans-serif" font-size="82" font-weight="700">Falco</text>
+  <text x="82" y="432" fill="#b9d4d1" font-family="Arial,sans-serif" font-size="27">Spot unexpected behavior in workloads.</text>
+  <g transform="translate(838 176)">
+    <circle cx="170" cy="168" r="145" fill="#46ddbd" opacity=".07"/>
+    <path d="m170 35 112 48v87c0 78-44 130-112 165-68-35-112-87-112-165V83z" fill="#15353d" stroke="url(#accent)" stroke-width="8"/>
+    <path d="M94 167h45l24-44 31 91 25-47h31" fill="none" stroke="#e1fff5" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="170" cy="168" r="10" fill="#ffca78"/>
+    <path d="M68 326h204" stroke="#4b8a84" stroke-width="5"/>
+    <circle cx="101" cy="326" r="9" fill="#62dfbf"/><circle cx="171" cy="326" r="9" fill="#ffc779"/><circle cx="241" cy="326" r="9" fill="#62dfbf"/>
+  </g>
+</svg>

@@ -115,6 +115,13 @@ async function migrate() {
       }
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["platform-tool-images-v8"]);
     }
+    const professionalToolImagesMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["professional-tool-images-v9"]);
+    if (!professionalToolImagesMigration.rowCount) {
+      for (const tool of professionalTools) {
+        await client.query("UPDATE tools SET image = $1 WHERE href = $2 AND image = ''", [tool.image, tool.href]);
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["professional-tool-images-v9"]);
+    }
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK");

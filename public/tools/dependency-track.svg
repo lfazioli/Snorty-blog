@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="title">
+  <title id="title">Dependency-Track software bill of materials cover</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#131a32"/><stop offset="1" stop-color="#3a2549"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ffbd72"/><stop offset="1" stop-color="#ff7eb3"/></linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M56 0H0v56" fill="none" stroke="#e0c8e8" stroke-opacity=".08"/></pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)"/>
+  <text x="78" y="272" fill="#ffc27a" font-family="monospace" font-size="24" letter-spacing="5">SOFTWARE SUPPLY CHAIN</text>
+  <text x="76" y="376" fill="#fff6fd" font-family="Arial,sans-serif" font-size="58" font-weight="700">Dependency-Track</text>
+  <text x="82" y="432" fill="#d0bfd7" font-family="Arial,sans-serif" font-size="27">Understand component risk with an SBOM.</text>
+  <g transform="translate(831 178)">
+    <rect x="20" y="22" width="300" height="300" rx="32" fill="#201c38" stroke="#70516f" stroke-width="5"/>
+    <path d="m89 94 78-42 78 42-78 43z" fill="#593b61" stroke="#ffbf78" stroke-width="5"/>
+    <path d="M89 94v91l78 45v-93zm156 0v91l-78 45v-93z" fill="#332642" stroke="#ffbf78" stroke-width="5"/>
+    <path d="m117 121 50 28 50-28m-100 31 50 28 50-28" fill="none" stroke="#d8c6df" stroke-width="5"/>
+    <circle cx="266" cy="258" r="34" fill="#5a304d" stroke="url(#accent)" stroke-width="6"/>
+    <path d="M266 238v23m0 12v2" stroke="#ffe9d0" stroke-width="7" stroke-linecap="round"/>
+    <path d="M63 260h99" stroke="#a78ab2" stroke-width="5" stroke-dasharray="8 10"/>
+  </g>
+</svg>
