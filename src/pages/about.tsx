@@ -75,6 +75,15 @@ export default function About() {
           </a>
 
           <a
+            href="https://dev.to/lfazioli"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 rounded-md border border-line text-dim hover:text-ink hover:border-signal/50 transition-colors text-sm"
+          >
+            DEV.to
+          </a>
+
+          <a
             href="https://www.linkedin.com/in/lorenzo-fazioli/"
             target="_blank"
             rel="noopener noreferrer"
