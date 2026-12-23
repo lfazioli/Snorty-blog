@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">TheHive incident response</title>
+  <desc id="desc">An incident response case board with connected investigation tasks.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101e32"/><stop offset="1" stop-color="#203d56"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ffc76d"/><stop offset="1" stop-color="#ff826b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#ffc76d" opacity=".08"/>
+  <rect x="816" y="141" width="228" height="218" rx="20" fill="#17283c" stroke="url(#accent)" stroke-width="8"/>
+  <path d="M861 191h138M861 242h138M861 293h86" stroke="#ffc76d" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="843" cy="191" r="7" fill="#fff0c8"/><circle cx="843" cy="242" r="7" fill="#fff0c8"/><circle cx="843" cy="293" r="7" fill="#fff0c8"/>
+  <path d="M969 317h27l21 21" fill="none" stroke="#ff8c70" stroke-width="9" stroke-linecap="round"/>
+  <text x="78" y="214" fill="#ffc76d" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">INCIDENT RESPONSE</text>
+  <text x="78" y="302" fill="#f4f8ff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">THEHIVE</text>
+  <text x="80" y="355" fill="#bfd0df" font-family="system-ui,sans-serif" font-size="26">Cases, evidence, collaboration.</text>
+</svg>

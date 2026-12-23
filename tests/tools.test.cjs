@@ -91,10 +91,10 @@ test('tool migrations add the curated tools once without duplicating existing en
     return { rowCount: 0 };
   } };
   const seeds = load('server/tool-seed.ts', {});
-  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools, latestTools: seeds.latestTools, kaliTools: seeds.kaliTools, blueTeamTools: seeds.blueTeamTools, professionalTools: seeds.professionalTools, platformTools: seeds.platformTools } };
+  const dependencies = { './db.js': { pool: { connect: async () => client } }, './tool-seed.js': { initialTools: [valid], additionalTools: seeds.additionalTools, latestTools: seeds.latestTools, kaliTools: seeds.kaliTools, blueTeamTools: seeds.blueTeamTools, professionalTools: seeds.professionalTools, platformTools: seeds.platformTools, defensiveTools: seeds.defensiveTools } };
   await load('server/tools.ts', dependencies).ensureTools();
   await load('server/tools.ts', dependencies).ensureTools();
-  assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length + seeds.kaliTools.length + seeds.blueTeamTools.length + seeds.professionalTools.length + seeds.platformTools.length);
+  assert.equal(inserted.length, 1 + seeds.additionalTools.length + seeds.latestTools.length + seeds.kaliTools.length + seeds.blueTeamTools.length + seeds.professionalTools.length + seeds.platformTools.length + seeds.defensiveTools.length);
   assert.deepEqual(imageUpdates, [
     ['/tools/burp-suite.jpg', 'https://portswigger.net/burp/communitydownload'],
     ...seeds.platformTools.map((tool) => [tool.image, tool.href]),
@@ -124,5 +124,12 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.ok(tool.image.startsWith('/tools/'));
     assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
-  assert.equal(applied.size, 10);
+  for (const tool of seeds.defensiveTools) {
+    assert.ok(inserted.includes(tool.name));
+    assert.match(tool.href, /^https:\/\//);
+    assert.ok(tool.badge);
+    assert.ok(tool.image.startsWith('/tools/'));
+    assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
+  }
+  assert.equal(applied.size, 11);
 });
