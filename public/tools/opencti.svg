@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">OpenCTI threat intelligence</title>
+  <desc id="desc">Threat intelligence entities linked in a graph.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12192f"/><stop offset="1" stop-color="#29214b"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#8b88ff"/><stop offset="1" stop-color="#58d8e8"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#8b88ff" opacity=".1"/>
+  <g stroke="#858aff" stroke-width="7" opacity=".85"><path d="m930 250-92-77m92 77 103-73m-103 73-98 97m98-97 100 99m-100-99V132m-92 41 2 174m195-247-5 271m-192-25 192 25"/></g>
+  <g fill="#1e2242" stroke="url(#accent)" stroke-width="7">
+    <circle cx="930" cy="250" r="37"/><circle cx="838" cy="173" r="24"/><circle cx="1033" cy="177" r="24"/>
+    <circle cx="832" cy="347" r="24"/><circle cx="1032" cy="349" r="24"/><circle cx="930" cy="132" r="19"/>
+  </g>
+  <text x="78" y="214" fill="#a5a1ff" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">THREAT INTELLIGENCE</text>
+  <text x="78" y="302" fill="#f5f4ff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">OPENCTI</text>
+  <text x="80" y="355" fill="#c2c3dc" font-family="system-ui,sans-serif" font-size="26">Connect context to intelligence.</text>
+</svg>

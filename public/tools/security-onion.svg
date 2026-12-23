@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">Security Onion monitoring</title>
+  <desc id="desc">Network activity monitored through layered defensive rings.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#18202c"/><stop offset="1" stop-color="#373028"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#ffb24e"/><stop offset="1" stop-color="#ffe278"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#ffb24e" opacity=".08"/>
+  <circle cx="930" cy="250" r="115" fill="#242b35" stroke="#ffb24e" stroke-width="8"/>
+  <circle cx="930" cy="250" r="76" fill="none" stroke="#ffd978" stroke-width="8" opacity=".85"/>
+  <circle cx="930" cy="250" r="36" fill="#ffb24e" opacity=".22" stroke="#ffe278" stroke-width="8"/>
+  <path d="M794 250h58m156 0h58M930 114v58m0 156v58" stroke="#ffe278" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="930" cy="250" r="9" fill="#fff5c9"/>
+  <text x="78" y="214" fill="#ffc35f" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">SECURITY MONITORING</text>
+  <text x="78" y="302" fill="#fff8e9" font-family="system-ui,sans-serif" font-size="68" font-weight="700">SECURITY ONION</text>
+  <text x="80" y="355" fill="#d0c6b3" font-family="system-ui,sans-serif" font-size="26">Monitor. Hunt. Investigate.</text>
+</svg>

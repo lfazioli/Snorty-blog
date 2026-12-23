@@ -1,6 +1,6 @@
 import { parsePublishAt } from "./publication.js";
 import { pool } from "./db.js";
-import { additionalTools, blueTeamTools, initialTools, kaliTools, latestTools, platformTools, professionalTools } from "./tool-seed.js";
+import { additionalTools, blueTeamTools, defensiveTools, initialTools, kaliTools, latestTools, platformTools, professionalTools } from "./tool-seed.js";
 
 let ready: Promise<void> | null = null;
 export function ensureTools(): Promise<void> {
@@ -121,6 +121,18 @@ async function migrate() {
         await client.query("UPDATE tools SET image = $1 WHERE href = $2 AND image = ''", [tool.image, tool.href]);
       }
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["professional-tool-images-v9"]);
+    }
+    const defensiveToolsMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["defensive-tools-v10"]);
+    if (!defensiveToolsMigration.rowCount) {
+      for (const tool of defensiveTools) {
+        await client.query(
+          `INSERT INTO tools (name, category, description, "howTo", href, image, badge)
+           SELECT $1,$2,$3,$4,$5,$6,$7
+           WHERE NOT EXISTS (SELECT 1 FROM tools WHERE href = $5)`,
+          [tool.name, tool.category, tool.description, tool.howTo, tool.href, tool.image, tool.badge],
+        );
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["defensive-tools-v10"]);
     }
     await client.query("COMMIT");
   } catch (error) {

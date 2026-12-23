@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">CrowdSec threat prevention</title>
+  <desc id="desc">Network events assessed by a collaborative security shield.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111b31"/><stop offset="1" stop-color="#173a45"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#56e0c2"/><stop offset="1" stop-color="#8ef0a0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#56e0c2" opacity=".08"/>
+  <path d="M930 91 1055 140v99c0 84-54 147-125 183-71-36-125-99-125-183v-99z" fill="#15283a" stroke="url(#accent)" stroke-width="8"/>
+  <circle cx="930" cy="239" r="62" fill="none" stroke="#75edc1" stroke-width="12"/>
+  <path d="M886 240h30l18-29 22 58 18-29h29" fill="none" stroke="#d6ffe9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="214" fill="#70e7c4" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">THREAT PREVENTION</text>
+  <text x="78" y="302" fill="#f3fbff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">CROWDSEC</text>
+  <text x="80" y="355" fill="#b9cfdd" font-family="system-ui,sans-serif" font-size="26">Detect together. Protect locally.</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">Checkov infrastructure security</title>
+  <desc id="desc">Infrastructure code represented by a reviewed configuration checklist.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#111c34"/><stop offset="1" stop-color="#173b50"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#50d6c6"/><stop offset="1" stop-color="#79a8ff"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#50d6c6" opacity=".08"/>
+  <rect x="833" y="128" width="194" height="245" rx="18" fill="#17283d" stroke="url(#accent)" stroke-width="8"/>
+  <path d="m865 190 12 13 24-28m-36 78 12 13 24-28m-36 78 12 13 24-28" fill="none" stroke="#64e0c4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M925 190h69m-69 63h69m-69 63h69" stroke="#a8bed2" stroke-width="8" stroke-linecap="round"/>
+  <text x="78" y="214" fill="#65ddcb" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">INFRASTRUCTURE SECURITY</text>
+  <text x="78" y="302" fill="#f2fbff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">CHECKOV</text>
+  <text x="80" y="355" fill="#b7cbdc" font-family="system-ui,sans-serif" font-size="26">Catch misconfigurations before deploy.</text>
+</svg>
