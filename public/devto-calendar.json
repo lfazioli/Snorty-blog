@@ -335,5 +335,75 @@
     "canonical_url": "https://www.snorty.space/posts/kali-virtualbox",
     "source_url": "https://www.snorty.space/posts/kali-virtualbox",
     "body_markdown": "Running Kali Linux inside VirtualBox gives you a full, isolated environment — safe, disposable, and flexible. Choose ISO for full control or OVA for quick setup.\n\n##  Option 1 — Install from ISO\n\nInstallare Kali su VirtualBox da zero — massima personalizzazione:\n\n1. Create a new VM: Type Linux → Debian (64‑bit)\n2. RAM: 2048MB min (4096MB recommended)\n3. Disk: VDI, dynamically allocated, 20‑30 GB\n4. Attach Kali ISO and start → choose **Graphical Install**\n5. Configure language, keyboard, user/password\n6. Partition: guided → install GRUB → reboot\n7. Update system: `sudo apt update && sudo apt upgrade -y`\n\n![Kali Linux logo](https://images2.alphacoders.com/480/thumb-1920-480538.png)\n\n## Option 2 — Use Prebuilt OVA\n\nPer partire subito: importa la VM pre‑configurata su VirtualBox con pochi click.\n\n- Download OVA dal sito ufficiale di Kali.\n- VirtualBox → File → Import Appliance → seleziona il file `.ova`\n- Start VM, login con default credentials e un update rapido.\n\n## Recommendations\n\n- Video Memory: 128 MB+, abilita 3D se necessario\n- Processors: 2+ cores (se l'host lo consente)\n- Network: NAT per internet facile, Bridged per visibilità LAN\n- Guest Additions (opzionale): migliorano clipboard condivisa e drag-drop\n\n**With this setup you'll have a clean, isolated lab: ISO = control, OVA = speed. Test ethically, experiment freely.**\n"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Security Headers Explained: A Practical Browser-Side Defense for Websites",
+    "excerpt": "Understand the purpose and safe rollout of CSP, HSTS, and other HTTP security headers.",
+    "cover_image": "https://www.snorty.space/devto-covers/38.jpg",
+    "tags": ["webdev", "security", "headers"]
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Email Authentication in Practice: SPF, DKIM, and DMARC",
+    "excerpt": "Learn how email authentication records work together and how to roll them out without disrupting legitimate mail.",
+    "cover_image": "https://www.snorty.space/devto-covers/39.jpg",
+    "tags": ["email", "security", "beginners"]
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Vulnerability Management That Works: Prioritize, Fix, and Verify",
+    "excerpt": "Turn scanner output into a manageable remediation process based on exposure, impact, and evidence.",
+    "cover_image": "https://www.snorty.space/devto-covers/40.jpg",
+    "tags": ["security", "vulnerabilitymanagement", "devops"]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Secrets Management for CI/CD: Keep Credentials Out of Builds",
+    "excerpt": "Reduce pipeline credential risk with short-lived access, narrow permissions, and safer release workflows.",
+    "cover_image": "https://www.snorty.space/devto-covers/41.jpg",
+    "tags": ["devops", "security", "cicd"]
+  },
+  {
+    "date": "2027-01-03",
+    "title": "Zero Trust for Small Teams: A Practical Starting Point",
+    "excerpt": "Apply identity, device, and resource boundaries without turning zero trust into a costly redesign.",
+    "cover_image": "https://www.snorty.space/devto-covers/42.jpg",
+    "tags": ["security", "zerotrust", "architecture"]
+  },
+  {
+    "date": "2027-01-04",
+    "title": "Endpoint Hardening Basics: A Repeatable Workstation Checklist",
+    "excerpt": "Build a practical baseline for updates, accounts, encryption, applications, and endpoint monitoring.",
+    "cover_image": "https://www.snorty.space/devto-covers/43.jpg",
+    "tags": ["security", "endpoint", "hardening"]
+  },
+  {
+    "date": "2027-01-05",
+    "title": "Incident Response Tabletop Exercises: Test Your Plan Before an Alert",
+    "excerpt": "Run a focused exercise that reveals unclear roles, missing decisions, and recovery gaps before a real incident.",
+    "cover_image": "https://www.snorty.space/devto-covers/44.jpg",
+    "tags": ["incidentresponse", "security", "leadership"]
+  },
+  {
+    "date": "2027-01-06",
+    "title": "Secure File Uploads: A Defensive Design Guide for Web Applications",
+    "excerpt": "Design safer upload flows with limits, private storage, content checks, and careful serving behavior.",
+    "cover_image": "https://www.snorty.space/devto-covers/45.jpg",
+    "tags": ["webdev", "security", "backend"]
+  },
+  {
+    "date": "2027-01-07",
+    "title": "Cloud Audit Logs: What to Enable, Protect, and Review",
+    "excerpt": "Create a useful cloud audit trail by choosing high-value events, protecting log integrity, and assigning review ownership.",
+    "cover_image": "https://www.snorty.space/devto-covers/46.jpg",
+    "tags": ["cloud", "security", "logging"]
+  },
+  {
+    "date": "2027-01-08",
+    "title": "Threat Intelligence for Beginners: Turn Indicators Into Decisions",
+    "excerpt": "Evaluate source, context, confidence, and relevance before using an indicator in a defensive workflow.",
+    "cover_image": "https://www.snorty.space/devto-covers/47.jpg",
+    "tags": ["threatintelligence", "security", "soc"]
   }
 ]
