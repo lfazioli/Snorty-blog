@@ -1,6 +1,6 @@
 import { parsePublishAt } from "./publication.js";
 import { pool } from "./db.js";
-import { additionalTools, blueTeamTools, defensiveTools, initialTools, kaliTools, latestTools, platformTools, professionalTools } from "./tool-seed.js";
+import { additionalTools, applicationSecurityTools, blueTeamTools, defensiveTools, initialTools, kaliTools, latestTools, platformTools, professionalTools } from "./tool-seed.js";
 
 let ready: Promise<void> | null = null;
 export function ensureTools(): Promise<void> {
@@ -133,6 +133,18 @@ async function migrate() {
         );
       }
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["defensive-tools-v10"]);
+    }
+    const applicationSecurityToolsMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["application-security-tools-v11"]);
+    if (!applicationSecurityToolsMigration.rowCount) {
+      for (const tool of applicationSecurityTools) {
+        await client.query(
+          `INSERT INTO tools (name, category, description, "howTo", href, image, badge)
+           SELECT $1,$2,$3,$4,$5,$6,$7
+           WHERE NOT EXISTS (SELECT 1 FROM tools WHERE href = $5)`,
+          [tool.name, tool.category, tool.description, tool.howTo, tool.href, tool.image, tool.badge],
+        );
+      }
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["application-security-tools-v11"]);
     }
     await client.query("COMMIT");
   } catch (error) {

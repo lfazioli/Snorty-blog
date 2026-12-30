@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">OpenBao secrets management</title>
+  <desc id="desc">A secure vault for application secrets and credentials.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172039"/><stop offset="1" stop-color="#30305a"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#8f9aff"/><stop offset="1" stop-color="#55ded0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#8f9aff" opacity=".08"/>
+  <rect x="817" y="149" width="226" height="204" rx="23" fill="#1d2942" stroke="url(#accent)" stroke-width="8"/>
+  <circle cx="930" cy="250" r="62" fill="none" stroke="#a2aaff" stroke-width="9"/>
+  <circle cx="930" cy="250" r="19" fill="#5edfd0"/>
+  <path d="M930 269v35m-87-54h-23m220 0h-23" stroke="#5edfd0" stroke-width="9" stroke-linecap="round"/>
+  <path d="M878 149v-21a52 52 0 0 1 104 0v21" fill="none" stroke="#d4e5ff" stroke-width="9"/>
+  <text x="78" y="214" fill="#9ca7ff" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">SECRETS MANAGEMENT</text>
+  <text x="78" y="302" fill="#f4f6ff" font-family="system-ui,sans-serif" font-size="76" font-weight="700">OPENBAO</text>
+  <text x="80" y="355" fill="#c0c8df" font-family="system-ui,sans-serif" font-size="26">Control access to application secrets.</text>
+</svg>
