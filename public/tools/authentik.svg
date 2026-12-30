@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 504" role="img" aria-labelledby="title desc">
+  <title id="title">Authentik identity security</title>
+  <desc id="desc">A verified identity connecting securely to protected applications.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#152235"/><stop offset="1" stop-color="#303047"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#f8a66a"/><stop offset="1" stop-color="#f26f91"/></linearGradient>
+  </defs>
+  <rect width="1200" height="504" rx="28" fill="url(#bg)"/>
+  <circle cx="930" cy="250" r="190" fill="#f28a82" opacity=".08"/>
+  <circle cx="872" cy="227" r="39" fill="#25364b" stroke="#ffb57d" stroke-width="8"/>
+  <path d="M803 343a69 69 0 0 1 138 0" fill="#25364b" stroke="#ffb57d" stroke-width="8"/>
+  <path d="M925 251h65m0 0 27-27m-27 27 27 27" fill="none" stroke="#f58b91" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m981 161 59 22v49c0 41-26 72-59 89-33-17-59-48-59-89v-49z" fill="#222e43" stroke="url(#accent)" stroke-width="7"/>
+  <path d="m957 230 17 18 34-41" fill="none" stroke="#ffe0bd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="214" fill="#ffac85" font-family="ui-monospace,monospace" font-size="25" letter-spacing="8">IDENTITY SECURITY</text>
+  <text x="78" y="302" fill="#fff5f5" font-family="system-ui,sans-serif" font-size="76" font-weight="700">AUTHENTIK</text>
+  <text x="80" y="355" fill="#d3c4cf" font-family="system-ui,sans-serif" font-size="26">One identity. Carefully governed access.</text>
+</svg>
