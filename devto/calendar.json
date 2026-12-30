@@ -361,5 +361,85 @@
     "cover_image": "https://www.snorty.space/devto-covers/37.jpg",
     "tags": ["security", "backups", "ransomware"],
     "body_file": "devto/articles/2026-12-27-ransomware-resilient-backups.md"
+  },
+  {
+    "date": "2026-12-30",
+    "title": "Security Headers Explained: A Practical Browser-Side Defense for Websites",
+    "excerpt": "Understand the purpose and safe rollout of CSP, HSTS, and other HTTP security headers.",
+    "cover_image": "https://www.snorty.space/devto-covers/38.jpg",
+    "tags": ["webdev", "security", "headers"],
+    "body_file": "devto/articles/2026-12-30-security-headers.md"
+  },
+  {
+    "date": "2026-12-31",
+    "title": "Email Authentication in Practice: SPF, DKIM, and DMARC",
+    "excerpt": "Learn how email authentication records work together and how to roll them out without disrupting legitimate mail.",
+    "cover_image": "https://www.snorty.space/devto-covers/39.jpg",
+    "tags": ["email", "security", "beginners"],
+    "body_file": "devto/articles/2026-12-31-email-authentication.md"
+  },
+  {
+    "date": "2027-01-01",
+    "title": "Vulnerability Management That Works: Prioritize, Fix, and Verify",
+    "excerpt": "Turn scanner output into a manageable remediation process based on exposure, impact, and evidence.",
+    "cover_image": "https://www.snorty.space/devto-covers/40.jpg",
+    "tags": ["security", "vulnerabilitymanagement", "devops"],
+    "body_file": "devto/articles/2027-01-01-vulnerability-management.md"
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Secrets Management for CI/CD: Keep Credentials Out of Builds",
+    "excerpt": "Reduce pipeline credential risk with short-lived access, narrow permissions, and safer release workflows.",
+    "cover_image": "https://www.snorty.space/devto-covers/41.jpg",
+    "tags": ["devops", "security", "cicd"],
+    "body_file": "devto/articles/2027-01-02-cicd-secrets-management.md"
+  },
+  {
+    "date": "2027-01-03",
+    "title": "Zero Trust for Small Teams: A Practical Starting Point",
+    "excerpt": "Apply identity, device, and resource boundaries without turning zero trust into a costly redesign.",
+    "cover_image": "https://www.snorty.space/devto-covers/42.jpg",
+    "tags": ["security", "zerotrust", "architecture"],
+    "body_file": "devto/articles/2027-01-03-zero-trust-small-teams.md"
+  },
+  {
+    "date": "2027-01-04",
+    "title": "Endpoint Hardening Basics: A Repeatable Workstation Checklist",
+    "excerpt": "Build a practical baseline for updates, accounts, encryption, applications, and endpoint monitoring.",
+    "cover_image": "https://www.snorty.space/devto-covers/43.jpg",
+    "tags": ["security", "endpoint", "hardening"],
+    "body_file": "devto/articles/2027-01-04-endpoint-hardening.md"
+  },
+  {
+    "date": "2027-01-05",
+    "title": "Incident Response Tabletop Exercises: Test Your Plan Before an Alert",
+    "excerpt": "Run a focused exercise that reveals unclear roles, missing decisions, and recovery gaps before a real incident.",
+    "cover_image": "https://www.snorty.space/devto-covers/44.jpg",
+    "tags": ["incidentresponse", "security", "leadership"],
+    "body_file": "devto/articles/2027-01-05-incident-response-tabletop.md"
+  },
+  {
+    "date": "2027-01-06",
+    "title": "Secure File Uploads: A Defensive Design Guide for Web Applications",
+    "excerpt": "Design safer upload flows with limits, private storage, content checks, and careful serving behavior.",
+    "cover_image": "https://www.snorty.space/devto-covers/45.jpg",
+    "tags": ["webdev", "security", "backend"],
+    "body_file": "devto/articles/2027-01-06-secure-file-uploads.md"
+  },
+  {
+    "date": "2027-01-07",
+    "title": "Cloud Audit Logs: What to Enable, Protect, and Review",
+    "excerpt": "Create a useful cloud audit trail by choosing high-value events, protecting log integrity, and assigning review ownership.",
+    "cover_image": "https://www.snorty.space/devto-covers/46.jpg",
+    "tags": ["cloud", "security", "logging"],
+    "body_file": "devto/articles/2027-01-07-cloud-audit-logs.md"
+  },
+  {
+    "date": "2027-01-08",
+    "title": "Threat Intelligence for Beginners: Turn Indicators Into Decisions",
+    "excerpt": "Evaluate source, context, confidence, and relevance before using an indicator in a defensive workflow.",
+    "cover_image": "https://www.snorty.space/devto-covers/47.jpg",
+    "tags": ["threatintelligence", "security", "soc"],
+    "body_file": "devto/articles/2027-01-08-threat-intelligence.md"
   }
 ]
