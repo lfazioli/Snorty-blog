@@ -146,6 +146,14 @@ async function migrate() {
       }
       await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["application-security-tools-v11"]);
     }
+    const netfoxCategoryMigration = await client.query("SELECT name FROM tool_migrations WHERE name = $1", ["netfox-category-v12"]);
+    if (!netfoxCategoryMigration.rowCount) {
+      await client.query("UPDATE tools SET category = $1 WHERE href = $2", [
+        "macOS network security",
+        "https://netfox.app/",
+      ]);
+      await client.query("INSERT INTO tool_migrations (name) VALUES ($1)", ["netfox-category-v12"]);
+    }
     await client.query("COMMIT");
   } catch (error) {
     await client.query("ROLLBACK");
