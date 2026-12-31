@@ -1,7 +1,7 @@
 export const initialTools = [
   {
     name: "Netfox",
-    category: "Local network",
+    category: "macOS network security",
     description: "A native macOS monitor that shows connected devices, their history, and network alerts.",
     howTo: "Install the app, grant the required permissions, then open Devices: name the devices you recognise and review any new ones.",
     href: "https://netfox.app/",

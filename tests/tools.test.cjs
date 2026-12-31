@@ -81,12 +81,13 @@ test('delete removes the requested tool', async () => {
   assert.equal(res.code, 200); assert.match(calls[0][0], /DELETE FROM tools/); assert.deepEqual(calls[0][1], ['7']);
 });
 test('tool migrations add the curated tools once without duplicating existing entries', async () => {
-  const applied = new Set(), inserted = [], imageUpdates = [];
+  const applied = new Set(), inserted = [], imageUpdates = [], categoryUpdates = [];
   const client = { release() {}, async query(sql, params = []) {
     const migrationName = params[0];
     if (sql.startsWith('SELECT name')) return { rowCount: applied.has(migrationName) ? 1 : 0 };
     if (sql.startsWith('INSERT INTO tools ')) inserted.push(params[0]);
     if (sql.startsWith('UPDATE tools SET image')) imageUpdates.push(params);
+    if (sql.startsWith('UPDATE tools SET category')) categoryUpdates.push(params);
     if (sql.startsWith('INSERT INTO tool_migrations')) applied.add(migrationName);
     return { rowCount: 0 };
   } };
@@ -100,6 +101,8 @@ test('tool migrations add the curated tools once without duplicating existing en
     ...seeds.platformTools.map((tool) => [tool.image, tool.href]),
     ...seeds.professionalTools.map((tool) => [tool.image, tool.href]),
   ]);
+  assert.deepEqual(categoryUpdates, [['macOS network security', 'https://netfox.app/']]);
+  assert.equal(seeds.initialTools[0].category, 'macOS network security');
   for (const tool of seeds.kaliTools) {
     assert.ok(inserted.includes(tool.name));
     assert.equal(tool.badge, 'Kali Linux');
@@ -138,5 +141,5 @@ test('tool migrations add the curated tools once without duplicating existing en
     assert.ok(tool.image.startsWith('/tools/'));
     assert.doesNotThrow(() => readFileSync(`public${tool.image}`));
   }
-  assert.equal(applied.size, 12);
+  assert.equal(applied.size, 13);
 });
